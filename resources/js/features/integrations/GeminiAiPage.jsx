@@ -119,20 +119,20 @@ export default function GeminiAiPage({ initialBookForSummary = null }) {
     };
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 animate-in fade-in duration-200">
             {/* Header */}
             <div>
-                <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+                <h1 className="text-xl sm:text-2xl font-semibold text-stone-900 tracking-tight flex items-center gap-2">
                     <Sparkles className="w-7 h-7 text-purple-600" />
                     Gemini AI Intelligent Tools
                 </h1>
-                <p className="text-sm text-slate-500 mt-1">
+                <p className="text-sm text-stone-500 mt-1">
                     Harness Google Gemini's generative intelligence for patron inquiries, personalized reading suggestions, and automated book summaries.
                 </p>
             </div>
 
             {/* Mode Tabs */}
-            <div className="flex border-b border-slate-200 gap-6">
+            <div className="flex border-b border-stone-200 gap-6">
                 {[
                     { id: 'chat', label: 'AI Library Assistant', icon: MessageSquare },
                     { id: 'recommend', label: 'Smart Recommendations', icon: Lightbulb },
@@ -147,7 +147,7 @@ export default function GeminiAiPage({ initialBookForSummary = null }) {
                             className={`flex items-center gap-2 pb-3 text-sm font-bold border-b-2 transition-all ${
                                 isActive
                                     ? 'border-purple-600 text-purple-600'
-                                    : 'border-transparent text-slate-500 hover:text-slate-800'
+                                    : 'border-transparent text-stone-500 hover:text-stone-800'
                             }`}
                         >
                             <Icon className="w-4 h-4" />
@@ -161,7 +161,7 @@ export default function GeminiAiPage({ initialBookForSummary = null }) {
             {activeMode === 'chat' && (
                 <Card className="flex flex-col h-[600px] overflow-hidden">
                     {/* Chat Messages Log */}
-                    <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-slate-50/50">
+                    <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-stone-50/50">
                         {messages.map((m, idx) => (
                             <div
                                 key={idx}
@@ -172,7 +172,7 @@ export default function GeminiAiPage({ initialBookForSummary = null }) {
                                 <div
                                     className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-bold text-xs ${
                                         m.role === 'user'
-                                            ? 'bg-blue-600 text-white'
+                                            ? 'bg-brand-600 text-white'
                                             : 'bg-purple-600 text-white'
                                     }`}
                                 >
@@ -181,8 +181,8 @@ export default function GeminiAiPage({ initialBookForSummary = null }) {
                                 <div
                                     className={`p-4 rounded-2xl text-sm leading-relaxed ${
                                         m.role === 'user'
-                                            ? 'bg-blue-600 text-white rounded-tr-xs shadow-xs'
-                                            : 'bg-white text-slate-900 border border-slate-200 rounded-tl-xs shadow-xs'
+                                            ? 'bg-brand-600 text-white rounded-tr-xs shadow-xs'
+                                            : 'bg-white text-stone-900 border border-stone-200 rounded-tl-xs shadow-xs'
                                     }`}
                                 >
                                     <p className="whitespace-pre-wrap">{m.content}</p>
@@ -194,7 +194,7 @@ export default function GeminiAiPage({ initialBookForSummary = null }) {
                                 <div className="w-8 h-8 rounded-full bg-purple-600 text-white flex items-center justify-center shrink-0">
                                     <Bot className="w-4 h-4" />
                                 </div>
-                                <div className="p-4 rounded-2xl bg-white border border-slate-200 text-slate-400 text-sm flex items-center gap-2">
+                                <div className="p-4 rounded-2xl bg-white border border-stone-200 text-stone-400 text-sm flex items-center gap-2">
                                     <Sparkles className="w-4 h-4 animate-spin text-purple-600" />
                                     <span>Gemini is thinking...</span>
                                 </div>
@@ -204,14 +204,14 @@ export default function GeminiAiPage({ initialBookForSummary = null }) {
                     </div>
 
                     {/* Chat Input Bar */}
-                    <div className="p-4 bg-white border-t border-slate-200">
+                    <div className="p-4 bg-white border-t border-stone-200">
                         <form onSubmit={handleSendChat} className="flex gap-2">
                             <input
                                 type="text"
                                 value={chatInput}
                                 onChange={(e) => setChatInput(e.target.value)}
                                 placeholder="Ask Gemini AI about books, authors, or reading lists..."
-                                className="flex-1 rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
+                                className="flex-1 rounded-xl border border-stone-300 px-4 py-2.5 text-sm text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                             />
                             <Button
                                 type="submit"
@@ -233,7 +233,7 @@ export default function GeminiAiPage({ initialBookForSummary = null }) {
                     <Card className="p-6">
                         <form onSubmit={handleGetRecommendations} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                                <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
                                     Describe Reader Preferences or Topics
                                 </label>
                                 <textarea
@@ -241,7 +241,7 @@ export default function GeminiAiPage({ initialBookForSummary = null }) {
                                     value={prefInput}
                                     onChange={(e) => setPrefInput(e.target.value)}
                                     placeholder="e.g. I enjoyed Dune and Foundation. I am looking for philosophical sci-fi with intricate world-building and political intrigue..."
-                                    className="w-full rounded-xl border border-slate-300 p-3 text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
+                                    className="w-full rounded-xl border border-stone-300 p-3 text-sm text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                                 />
                             </div>
 
@@ -252,7 +252,7 @@ export default function GeminiAiPage({ initialBookForSummary = null }) {
                                             key={sample}
                                             type="button"
                                             onClick={() => setPrefInput(sample)}
-                                            className="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-purple-50 hover:text-purple-600 text-slate-700 text-xs font-medium"
+                                            className="px-2.5 py-1 rounded-full bg-stone-100 hover:bg-purple-50 hover:text-purple-600 text-stone-700 text-xs font-medium"
                                         >
                                             {sample}
                                         </button>
@@ -274,7 +274,7 @@ export default function GeminiAiPage({ initialBookForSummary = null }) {
                     {/* Recommendations Output */}
                     {recommendations && (
                         <Card className="p-6">
-                            <h3 className="text-base font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                            <h3 className="text-base font-extrabold text-stone-900 mb-4 flex items-center gap-2">
                                 <Bookmark className="w-5 h-5 text-purple-600" />
                                 Recommended Titles from Gemini AI
                             </h3>
@@ -282,17 +282,17 @@ export default function GeminiAiPage({ initialBookForSummary = null }) {
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     {recommendations.map((rec, idx) => (
                                         <div key={idx} className="p-4 rounded-xl bg-purple-50/50 border border-purple-100 space-y-1">
-                                            <span className="text-[10px] uppercase font-bold text-purple-600 tracking-wider">
+                                            <span className="text-[11px] uppercase font-bold text-purple-600 tracking-wider">
                                                 {rec.genre || 'Recommended'}
                                             </span>
-                                            <h4 className="font-extrabold text-slate-900 text-sm">{rec.title}</h4>
-                                            <p className="text-xs text-slate-600">by {rec.author}</p>
-                                            <p className="text-xs text-slate-500 mt-2 italic">"{rec.reason}"</p>
+                                            <h4 className="font-extrabold text-stone-900 text-sm">{rec.title}</h4>
+                                            <p className="text-xs text-stone-600">by {rec.author}</p>
+                                            <p className="text-xs text-stone-500 mt-2 italic">"{rec.reason}"</p>
                                         </div>
                                     ))}
                                 </div>
                             ) : (
-                                <div className="prose prose-sm max-w-none text-slate-800 whitespace-pre-wrap leading-relaxed">
+                                <div className="prose prose-sm max-w-none text-stone-800 whitespace-pre-wrap leading-relaxed">
                                     {typeof recommendations === 'string'
                                         ? recommendations
                                         : JSON.stringify(recommendations, null, 2)}
@@ -309,14 +309,14 @@ export default function GeminiAiPage({ initialBookForSummary = null }) {
                     <Card className="p-6">
                         <div className="space-y-4">
                             <div>
-                                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                                <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
                                     Select Book from Catalog to Summarize
                                 </label>
                                 <div className="flex gap-3">
                                     <select
                                         value={selectedBookId}
                                         onChange={(e) => setSelectedBookId(e.target.value)}
-                                        className="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
+                                        className="flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                                     >
                                         <option value="">-- Choose Book from Library --</option>
                                         {(Array.isArray(booksList) ? booksList : []).map((b) => (
@@ -341,7 +341,7 @@ export default function GeminiAiPage({ initialBookForSummary = null }) {
 
                     {summaryResult && (
                         <Card className="p-6">
-                            <h3 className="text-base font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+                            <h3 className="text-base font-extrabold text-stone-900 mb-3 flex items-center gap-2">
                                 <BookOpen className="w-5 h-5 text-purple-600" />
                                 Executive Synopsis & Takeaways
                             </h3>
@@ -349,11 +349,11 @@ export default function GeminiAiPage({ initialBookForSummary = null }) {
                                 <div className="space-y-4">
                                     <div className="p-4 rounded-xl bg-purple-50/50 border border-purple-100">
                                         <span className="text-xs font-bold text-purple-700 uppercase tracking-wider block mb-1">Synopsis</span>
-                                        <p className="text-sm text-slate-800 leading-relaxed">{summaryResult.synopsis}</p>
+                                        <p className="text-sm text-stone-800 leading-relaxed">{summaryResult.synopsis}</p>
                                     </div>
                                     {summaryResult.key_themes && (
                                         <div>
-                                            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-2">Key Themes</span>
+                                            <span className="text-xs font-bold text-stone-500 uppercase tracking-wider block mb-2">Key Themes</span>
                                             <div className="flex gap-2 flex-wrap">
                                                 {(Array.isArray(summaryResult.key_themes) ? summaryResult.key_themes : []).map((t, i) => (
                                                     <Badge key={i} variant="purple" size="xs">{t}</Badge>
@@ -363,7 +363,7 @@ export default function GeminiAiPage({ initialBookForSummary = null }) {
                                     )}
                                 </div>
                             ) : (
-                                <div className="prose prose-sm max-w-none text-slate-800 whitespace-pre-wrap leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                <div className="prose prose-sm max-w-none text-stone-800 whitespace-pre-wrap leading-relaxed bg-stone-50 p-4 rounded-xl border border-stone-200">
                                     {typeof summaryResult === 'string'
                                         ? summaryResult
                                         : JSON.stringify(summaryResult, null, 2)}

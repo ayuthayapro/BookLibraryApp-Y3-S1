@@ -151,15 +151,15 @@ export default function ReportsPage() {
     const totalCopies = summary.total_copies || 1;
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 animate-in fade-in duration-200">
             {/* Header & Export Actions */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-                        <FileText className="w-7 h-7 text-blue-600" />
+                    <h1 className="text-xl sm:text-2xl font-semibold text-stone-900 tracking-tight flex items-center gap-2">
+                        <FileText className="w-7 h-7 text-brand-600" />
                         Audit & Circulation Reports
                     </h1>
-                    <p className="text-sm text-slate-500 mt-1">
+                    <p className="text-sm text-stone-500 mt-1">
                         Executive summaries, compliance rates, asset condition breakdowns, and CSV data exports.
                     </p>
                 </div>
@@ -194,43 +194,43 @@ export default function ReportsPage() {
             {/* Top Performance Indicators */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <Card className="p-5">
-                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                    <span className="text-xs font-bold text-stone-500 uppercase tracking-wider block">
                         On-Time Return Rate
                     </span>
                     <div className="flex items-baseline gap-2 mt-2">
-                        <span className="text-3xl font-black text-slate-900">
+                        <span className="text-3xl font-black text-stone-900">
                             {summary.return_rate_percentage ?? 100}%
                         </span>
                         <Badge variant="success" size="xs">
                             Compliant
                         </Badge>
                     </div>
-                    <p className="text-xs text-slate-400 mt-2">
+                    <p className="text-xs text-stone-400 mt-2">
                         {summary.returned_loans ?? 0} out of {summary.total_loans ?? 0} total borrowings
                     </p>
                 </Card>
 
                 <Card className="p-5">
-                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                    <span className="text-xs font-bold text-stone-500 uppercase tracking-wider block">
                         Shelf Availability
                     </span>
                     <div className="flex items-baseline gap-2 mt-2">
-                        <span className="text-3xl font-black text-slate-900">
+                        <span className="text-3xl font-black text-stone-900">
                             {summary.total_copies > 0
                                 ? Math.round(((summary.available_copies || 0) / summary.total_copies) * 100)
                                 : 100}%
                         </span>
-                        <span className="text-xs text-slate-500 font-semibold">
+                        <span className="text-xs text-stone-500 font-semibold">
                             {summary.available_copies ?? 0} / {summary.total_copies ?? 0}
                         </span>
                     </div>
-                    <p className="text-xs text-slate-400 mt-2">
+                    <p className="text-xs text-stone-400 mt-2">
                         Available on physical library shelves
                     </p>
                 </Card>
 
                 <Card className="p-5">
-                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                    <span className="text-xs font-bold text-stone-500 uppercase tracking-wider block">
                         Overdue Exposure
                     </span>
                     <div className="flex items-baseline gap-2 mt-2">
@@ -241,24 +241,24 @@ export default function ReportsPage() {
                             {summary.overdue_loans > 0 ? 'Delinquent' : 'Clear'}
                         </Badge>
                     </div>
-                    <p className="text-xs text-slate-400 mt-2">
+                    <p className="text-xs text-stone-400 mt-2">
                         Requires librarian follow-up
                     </p>
                 </Card>
 
                 <Card className="p-5">
-                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                    <span className="text-xs font-bold text-stone-500 uppercase tracking-wider block">
                         Active Patrons
                     </span>
                     <div className="flex items-baseline gap-2 mt-2">
-                        <span className="text-3xl font-black text-slate-900">
+                        <span className="text-3xl font-black text-stone-900">
                             {summary.active_borrowers ?? 0}
                         </span>
-                        <span className="text-xs text-slate-500 font-semibold">
+                        <span className="text-xs text-stone-500 font-semibold">
                             of {summary.total_users ?? 0} users
                         </span>
                     </div>
-                    <p className="text-xs text-slate-400 mt-2">
+                    <p className="text-xs text-stone-400 mt-2">
                         Currently holding active loans
                     </p>
                 </Card>
@@ -268,15 +268,15 @@ export default function ReportsPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Physical Asset Condition */}
                 <Card className="p-6">
-                    <h3 className="text-base font-extrabold text-slate-900 mb-4 flex items-center gap-2">
-                        <Layers className="w-5 h-5 text-blue-600" />
+                    <h3 className="text-base font-extrabold text-stone-900 mb-4 flex items-center gap-2">
+                        <Layers className="w-5 h-5 text-brand-600" />
                         Physical Copy Condition Audit
                     </h3>
 
                     <div className="space-y-4">
                         {[
                             { key: 'new', label: 'New / Mint Condition', color: 'bg-emerald-500' },
-                            { key: 'good', label: 'Good Standard Condition', color: 'bg-blue-500' },
+                            { key: 'good', label: 'Good Standard Condition', color: 'bg-brand-500' },
                             { key: 'fair', label: 'Fair Wear & Tear', color: 'bg-amber-500' },
                             { key: 'poor', label: 'Poor / Requires Replacement', color: 'bg-rose-500' },
                         ].map((c) => {
@@ -284,11 +284,11 @@ export default function ReportsPage() {
                             const pct = Math.round((count / totalCopies) * 100);
                             return (
                                 <div key={c.key} className="space-y-1.5">
-                                    <div className="flex justify-between text-xs font-bold text-slate-700">
+                                    <div className="flex justify-between text-xs font-bold text-stone-700">
                                         <span>{c.label}</span>
                                         <span>{count} units ({pct}%)</span>
                                     </div>
-                                    <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                                    <div className="w-full bg-stone-100 rounded-full h-2.5 overflow-hidden">
                                         <div
                                             className={`h-2.5 rounded-full ${c.color} transition-all duration-500`}
                                             style={{ width: `${pct}%` }}
@@ -302,8 +302,8 @@ export default function ReportsPage() {
 
                 {/* Top Categories */}
                 <Card className="p-6">
-                    <h3 className="text-base font-extrabold text-slate-900 mb-4 flex items-center gap-2">
-                        <BookOpen className="w-5 h-5 text-indigo-600" />
+                    <h3 className="text-base font-extrabold text-stone-900 mb-4 flex items-center gap-2">
+                        <BookOpen className="w-5 h-5 text-brand-600" />
                         Catalog Classification Distribution
                     </h3>
 
@@ -312,18 +312,18 @@ export default function ReportsPage() {
                             breakdowns.top_categories.map((cat) => (
                                 <div
                                     key={cat.id}
-                                    className="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between"
+                                    className="p-3 rounded-xl bg-stone-50 border border-stone-100 flex items-center justify-between"
                                 >
-                                    <span className="font-bold text-slate-900 text-sm">
+                                    <span className="font-bold text-stone-900 text-sm">
                                         {cat.name}
                                     </span>
-                                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">
+                                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-50 text-brand-700">
                                         {cat.books_count} titles
                                     </span>
                                 </div>
                             ))
                         ) : (
-                            <p className="text-xs text-slate-400 italic">No categories cataloged yet.</p>
+                            <p className="text-xs text-stone-400 italic">No categories cataloged yet.</p>
                         )}
                     </div>
                 </Card>
@@ -331,7 +331,7 @@ export default function ReportsPage() {
 
             {/* Popular Books Ranking Table */}
             <Card className="p-6">
-                <h3 className="text-base font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                <h3 className="text-base font-extrabold text-stone-900 mb-4 flex items-center gap-2">
                     <TrendingUp className="w-5 h-5 text-emerald-600" />
                     Most Circulated Book Titles
                 </h3>
@@ -339,7 +339,7 @@ export default function ReportsPage() {
                 <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
                         <thead>
-                            <tr className="border-b border-slate-200 text-slate-400 uppercase tracking-wider font-extrabold">
+                            <tr className="border-b border-stone-200 text-stone-400 uppercase tracking-wider font-extrabold">
                                 <th className="pb-3 w-12">#</th>
                                 <th className="pb-3">Book Title</th>
                                 <th className="pb-3">Category</th>
@@ -347,17 +347,17 @@ export default function ReportsPage() {
                                 <th className="pb-3 text-right">Circulation Count</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-stone-100">
                             {popularBooks.map((book, idx) => (
-                                <tr key={book.id} className="hover:bg-slate-50/60">
-                                    <td className="py-3 font-mono font-bold text-slate-400">
+                                <tr key={book.id} className="hover:bg-stone-50/60">
+                                    <td className="py-3 font-mono font-bold text-stone-400">
                                         0{idx + 1}
                                     </td>
                                     <td className="py-3">
-                                        <span className="font-extrabold text-slate-900 block text-sm">
+                                        <span className="font-extrabold text-stone-900 block text-sm">
                                             {book.title}
                                         </span>
-                                        <span className="text-slate-500 text-[11px]">
+                                        <span className="text-stone-500 text-[11px]">
                                             {book.authors || 'Unknown Authors'}
                                         </span>
                                     </td>
@@ -366,14 +366,14 @@ export default function ReportsPage() {
                                             {book.category?.name || 'General'}
                                         </Badge>
                                     </td>
-                                    <td className="py-3 font-mono text-slate-600">
+                                    <td className="py-3 font-mono text-stone-600">
                                         {book.isbn || 'N/A'}
                                     </td>
                                     <td className="py-3 text-right">
-                                        <span className="font-black text-blue-600 text-sm">
+                                        <span className="font-black text-brand-600 text-sm">
                                             {book.loans_count ?? 0}
                                         </span>
-                                        <span className="text-slate-400 ml-1">loans</span>
+                                        <span className="text-stone-400 ml-1">loans</span>
                                     </td>
                                 </tr>
                             ))}

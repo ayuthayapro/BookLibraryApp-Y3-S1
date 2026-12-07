@@ -90,11 +90,11 @@ export default function CategoriesPage() {
     };
 
     return (
-        <div className="space-y-6 animate-in fade-in duration-200 max-w-4xl">
-            <div className="flex justify-between items-center">
+        <div className="space-y-6 animate-in fade-in duration-200">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Category Classification</h2>
-                    <p className="text-xs text-slate-500 mt-0.5">Organize and group library titles by discipline and subject</p>
+                    <h2 className="text-xl sm:text-2xl font-semibold text-stone-900 tracking-tight">Category Classification</h2>
+                    <p className="text-sm text-stone-500 mt-1">Organize and group library titles by discipline and subject</p>
                 </div>
 
                 <Button variant="primary" size="md" icon={Plus} onClick={handleOpenCreate}>
@@ -114,9 +114,9 @@ export default function CategoriesPage() {
                 emptyIcon={FolderTree}
             >
                 {categories.map((cat) => (
-                    <tr key={cat.id} className="hover:bg-slate-50/70 transition-colors">
-                        <td className="py-3 px-4 font-mono font-bold text-slate-900">#{cat.id}</td>
-                        <td className="py-3 px-4 font-semibold text-slate-800">{cat.name}</td>
+                    <tr key={cat.id} className="hover:bg-stone-50/70 transition-colors">
+                        <td className="py-3 px-4 font-mono font-bold text-stone-900">#{cat.id}</td>
+                        <td className="py-3 px-4 font-semibold text-stone-800">{cat.name}</td>
                         <td className="py-3 px-4">
                             <Badge variant="primary" size="xs">
                                 {cat.books_count ?? '0'} titles
@@ -126,13 +126,13 @@ export default function CategoriesPage() {
                             <div className="flex items-center justify-end gap-1">
                                 <button
                                     onClick={() => handleOpenEdit(cat)}
-                                    className="p-1.5 text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors"
+                                    className="p-1.5 text-stone-400 hover:text-stone-800 hover:bg-stone-100 rounded-lg transition-colors"
                                 >
                                     <Edit className="w-4 h-4" />
                                 </button>
                                 <button
                                     onClick={() => setDeleteId(cat.id)}
-                                    className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                                    className="p-1.5 text-stone-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
                                 >
                                     <Trash2 className="w-4 h-4" />
                                 </button>

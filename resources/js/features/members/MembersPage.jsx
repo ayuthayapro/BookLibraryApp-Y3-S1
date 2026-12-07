@@ -193,15 +193,15 @@ export default function MembersPage() {
     };
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 animate-in fade-in duration-200">
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-                        <Users className="w-7 h-7 text-blue-600" />
+                    <h1 className="text-xl sm:text-2xl font-semibold text-stone-900 tracking-tight flex items-center gap-2">
+                        <Users className="w-7 h-7 text-brand-600" />
                         User & Member Accounts
                     </h1>
-                    <p className="text-sm text-slate-500 mt-1">
+                    <p className="text-sm text-stone-500 mt-1">
                         Manage registered library patrons, staff permissions, account statuses, and borrow history.
                     </p>
                 </div>
@@ -211,7 +211,7 @@ export default function MembersPage() {
             </div>
 
             {/* Filter Card */}
-            <Card className="p-4">
+            <Card className="p-4 sm:p-5">
                 <form onSubmit={handleSearchSubmit} className="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
                     <div className="md:col-span-2">
                         <Input
@@ -222,13 +222,13 @@ export default function MembersPage() {
                         />
                     </div>
                     <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
                             Account Status
                         </label>
                         <select
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                            className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-brand-500"
                         >
                             <option value="">All Statuses</option>
                             <option value="active">Active Members</option>
@@ -240,28 +240,27 @@ export default function MembersPage() {
             </Card>
 
             {/* Members Table */}
-            <Card className="overflow-hidden">
-                <Table
-                    columns={[
+            <Table
+                columns={[
                         {
                             header: 'Member / User',
                             render: (m) => (
                                 <div className="flex items-center gap-3">
-                                    <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-xs">
+                                    <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-brand-600 to-brand-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-xs">
                                         {m.name?.charAt(0).toUpperCase()}
                                     </div>
                                     <div>
                                         <div className="flex items-center gap-1.5">
-                                            <span className="font-bold text-slate-900 text-sm">
+                                            <span className="font-bold text-stone-900 text-sm">
                                                 {m.name}
                                             </span>
                                             {m.id === currentUser?.id && (
-                                                <span className="text-[10px] font-black px-1.5 py-0.2 bg-blue-100 text-blue-800 rounded-sm">
+                                                <span className="text-[11px] font-black px-1.5 py-0.2 bg-brand-100 text-brand-800 rounded-sm">
                                                     YOU
                                                 </span>
                                             )}
                                         </div>
-                                        <span className="text-xs text-slate-500 block">
+                                        <span className="text-xs text-stone-500 block">
                                             {m.email}
                                         </span>
                                     </div>
@@ -302,7 +301,7 @@ export default function MembersPage() {
                         {
                             header: 'Total Borrowed',
                             render: (m) => (
-                                <span className="font-semibold text-slate-700 text-xs">
+                                <span className="font-semibold text-stone-700 text-xs">
                                     {m.loans_count ?? 0} book{m.loans_count === 1 ? '' : 's'}
                                 </span>
                             ),
@@ -310,7 +309,7 @@ export default function MembersPage() {
                         {
                             header: 'Joined',
                             render: (m) => (
-                                <span className="text-xs text-slate-500">
+                                <span className="text-xs text-stone-500">
                                     {formatDate(m.created_at)}
                                 </span>
                             ),
@@ -322,14 +321,14 @@ export default function MembersPage() {
                                 <div className="flex items-center justify-end gap-1.5">
                                     <button
                                         onClick={() => openDetailsModal(m)}
-                                        className="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                                        className="p-1.5 text-stone-500 hover:text-brand-600 hover:bg-brand-50 rounded-lg transition-colors"
                                         title="View History & Details"
                                     >
                                         <Eye className="w-4 h-4" />
                                     </button>
                                     <button
                                         onClick={() => openEditModal(m)}
-                                        className="p-1.5 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors"
+                                        className="p-1.5 text-stone-500 hover:text-stone-800 hover:bg-stone-100 rounded-lg transition-colors"
                                         title="Edit Account"
                                     >
                                         <Edit className="w-4 h-4" />
@@ -337,7 +336,7 @@ export default function MembersPage() {
                                     <button
                                         onClick={() => setDeleteCandidate(m)}
                                         disabled={m.id === currentUser?.id}
-                                        className="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors disabled:opacity-20 disabled:pointer-events-none"
+                                        className="p-1.5 text-stone-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors disabled:opacity-20 disabled:pointer-events-none"
                                         title="Delete Account"
                                     >
                                         <Trash2 className="w-4 h-4" />
@@ -350,36 +349,35 @@ export default function MembersPage() {
                     keyExtractor={(m) => m.id}
                     loading={loading}
                     emptyMessage="No member accounts found matching your query."
+                    footer={
+                        pagination.last_page > 1 ? (
+                            <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-t border-stone-200 bg-stone-50/50 text-xs text-stone-600">
+                                <span>
+                                    Showing page <strong className="text-stone-900">{pagination.current_page}</strong> of{' '}
+                                    <strong className="text-stone-900">{pagination.last_page}</strong> ({pagination.total} total)
+                                </span>
+                                <div className="flex items-center gap-1.5">
+                                    <Button
+                                        variant="secondary"
+                                        size="sm"
+                                        disabled={pagination.current_page <= 1}
+                                        onClick={() => fetchMembers(pagination.current_page - 1)}
+                                    >
+                                        Previous
+                                    </Button>
+                                    <Button
+                                        variant="secondary"
+                                        size="sm"
+                                        disabled={pagination.current_page >= pagination.last_page}
+                                        onClick={() => fetchMembers(pagination.current_page + 1)}
+                                    >
+                                        Next
+                                    </Button>
+                                </div>
+                            </div>
+                        ) : null
+                    }
                 />
-
-                {/* Pagination */}
-                {pagination.last_page > 1 && (
-                    <div className="flex items-center justify-between px-6 py-4 border-t border-slate-200 text-xs text-slate-600">
-                        <span>
-                            Showing page <strong className="text-slate-900">{pagination.current_page}</strong> of{' '}
-                            <strong className="text-slate-900">{pagination.last_page}</strong> ({pagination.total} total)
-                        </span>
-                        <div className="flex items-center gap-1.5">
-                            <Button
-                                variant="secondary"
-                                size="sm"
-                                disabled={pagination.current_page <= 1}
-                                onClick={() => fetchMembers(pagination.current_page - 1)}
-                            >
-                                Previous
-                            </Button>
-                            <Button
-                                variant="secondary"
-                                size="sm"
-                                disabled={pagination.current_page >= pagination.last_page}
-                                onClick={() => fetchMembers(pagination.current_page + 1)}
-                            >
-                                Next
-                            </Button>
-                        </div>
-                    </div>
-                )}
-            </Card>
 
             {/* Register New Member Modal */}
             <Modal
@@ -417,13 +415,13 @@ export default function MembersPage() {
                     />
 
                     <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
                             Initial Role
                         </label>
                         <select
                             value={addForm.role}
                             onChange={(e) => setAddForm({ ...addForm, role: e.target.value })}
-                            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                            className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-brand-500"
                         >
                             <option value="member">Library Member / Patron</option>
                             <option value="librarian">Librarian Staff</option>
@@ -431,7 +429,7 @@ export default function MembersPage() {
                         </select>
                     </div>
 
-                    <div className="flex justify-end gap-2 pt-4 border-t border-slate-100">
+                    <div className="flex justify-end gap-2 pt-4 border-t border-stone-100">
                         <Button variant="secondary" onClick={() => setIsAddModalOpen(false)}>
                             Cancel
                         </Button>
@@ -467,13 +465,13 @@ export default function MembersPage() {
                     />
 
                     <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
                             Account Status
                         </label>
                         <select
                             value={editForm.status}
                             onChange={(e) => setEditForm({ ...editForm, status: e.target.value })}
-                            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                            className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-brand-500"
                         >
                             <option value="active">Active (Full Access)</option>
                             <option value="inactive">Inactive</option>
@@ -490,12 +488,12 @@ export default function MembersPage() {
                     />
 
                     <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                        <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">
                             Assigned Roles
                         </label>
                         <div className="flex gap-4">
                             {['admin', 'librarian', 'member'].map((role) => (
-                                <label key={role} className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-800">
+                                <label key={role} className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-stone-800">
                                     <input
                                         type="checkbox"
                                         checked={editForm.roles.includes(role)}
@@ -506,7 +504,7 @@ export default function MembersPage() {
                                                 setEditForm({ ...editForm, roles: editForm.roles.filter((r) => r !== role) });
                                             }
                                         }}
-                                        className="rounded-md border-slate-300 text-blue-600 focus:ring-blue-500"
+                                        className="rounded-md border-stone-300 text-brand-600 focus:ring-brand-500"
                                     />
                                     <span className="capitalize">{role}</span>
                                 </label>
@@ -514,7 +512,7 @@ export default function MembersPage() {
                         </div>
                     </div>
 
-                    <div className="flex justify-end gap-2 pt-4 border-t border-slate-100">
+                    <div className="flex justify-end gap-2 pt-4 border-t border-stone-100">
                         <Button variant="secondary" onClick={() => setIsEditModalOpen(false)}>
                             Cancel
                         </Button>
@@ -538,22 +536,22 @@ export default function MembersPage() {
                 {selectedMember && (
                     <div className="space-y-6">
                         {/* Member Summary Card */}
-                        <div className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                            <div className="w-14 h-14 rounded-2xl bg-blue-600 text-white font-black text-xl flex items-center justify-center shrink-0">
+                        <div className="flex items-center gap-4 p-4 rounded-2xl bg-stone-50 border border-stone-200">
+                            <div className="w-14 h-14 rounded-2xl bg-brand-600 text-white font-black text-xl flex items-center justify-center shrink-0">
                                 {selectedMember.name?.charAt(0).toUpperCase()}
                             </div>
                             <div>
-                                <h3 className="text-base font-extrabold text-slate-900">
+                                <h3 className="text-base font-extrabold text-stone-900">
                                     {selectedMember.name}
                                 </h3>
-                                <p className="text-xs text-slate-500 font-mono">
+                                <p className="text-xs text-stone-500 font-mono">
                                     {selectedMember.email} • ID: #{selectedMember.id}
                                 </p>
                                 <div className="flex items-center gap-2 mt-2">
                                     <Badge variant={selectedMember.status === 'active' ? 'success' : 'danger'} size="xs" dot>
                                         {selectedMember.status?.toUpperCase() || 'ACTIVE'}
                                     </Badge>
-                                    <span className="text-xs text-slate-400">
+                                    <span className="text-xs text-stone-400">
                                         Member since {formatDate(selectedMember.created_at)}
                                     </span>
                                 </div>
@@ -562,8 +560,8 @@ export default function MembersPage() {
 
                         {/* Recent Loans */}
                         <div>
-                            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-1.5">
-                                <BookOpen className="w-4 h-4 text-blue-600" />
+                            <h4 className="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3 flex items-center gap-1.5">
+                                <BookOpen className="w-4 h-4 text-brand-600" />
                                 Borrowing Activity & Loans
                             </h4>
                             {memberDetails?.loans && memberDetails.loans.length > 0 ? (
@@ -571,13 +569,13 @@ export default function MembersPage() {
                                     {memberDetails.loans.map((loan) => (
                                         <div
                                             key={loan.id}
-                                            className="p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between text-xs"
+                                            className="p-3 rounded-xl border border-stone-200 bg-white flex items-center justify-between text-xs"
                                         >
                                             <div>
-                                                <span className="font-bold text-slate-900 block">
+                                                <span className="font-bold text-stone-900 block">
                                                     {loan.book_copy?.book?.title || 'Unknown Title'}
                                                 </span>
-                                                <span className="text-slate-500 font-mono text-[11px]">
+                                                <span className="text-stone-500 font-mono text-[11px]">
                                                     Barcode: {loan.book_copy?.barcode || 'N/A'} • Due: {formatDate(loan.due_at)}
                                                 </span>
                                             </div>
@@ -591,11 +589,11 @@ export default function MembersPage() {
                                     ))}
                                 </div>
                             ) : (
-                                <p className="text-xs text-slate-400 italic">No loan records on file for this member.</p>
+                                <p className="text-xs text-stone-400 italic">No loan records on file for this member.</p>
                             )}
                         </div>
 
-                        <div className="flex justify-end pt-2 border-t border-slate-100">
+                        <div className="flex justify-end pt-2 border-t border-stone-100">
                             <Button variant="secondary" onClick={() => setIsDetailsModalOpen(false)}>
                                 Close
                             </Button>

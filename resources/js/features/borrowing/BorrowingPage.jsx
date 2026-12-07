@@ -234,11 +234,11 @@ export default function BorrowingPage({ isOverdueOnly = false, initialCopy = nul
     };
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 animate-in fade-in duration-200">
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+                    <h1 className="text-xl sm:text-2xl font-semibold text-stone-900 tracking-tight flex items-center gap-2">
                         {isOverdueOnly ? (
                             <>
                                 <AlertTriangle className="w-7 h-7 text-rose-600" />
@@ -246,12 +246,12 @@ export default function BorrowingPage({ isOverdueOnly = false, initialCopy = nul
                             </>
                         ) : (
                             <>
-                                <ArrowLeftRight className="w-7 h-7 text-blue-600" />
+                                <ArrowLeftRight className="w-7 h-7 text-brand-600" />
                                 Borrowing & Circulation Desk
                             </>
                         )}
                     </h1>
-                    <p className="text-sm text-slate-500 mt-1">
+                    <p className="text-sm text-stone-500 mt-1">
                         {isOverdueOnly
                             ? 'Monitor past-due loans, borrower contact details, and follow-up actions.'
                             : 'Issue book loans to members, track active checkouts, and process returns.'}
@@ -265,7 +265,7 @@ export default function BorrowingPage({ isOverdueOnly = false, initialCopy = nul
             </div>
 
             {/* Filter Card */}
-            <Card className="p-4">
+            <Card className="p-4 sm:p-5">
                 <form onSubmit={handleSearchSubmit} className="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
                     <div className="md:col-span-2">
                         <Input
@@ -276,14 +276,14 @@ export default function BorrowingPage({ isOverdueOnly = false, initialCopy = nul
                         />
                     </div>
                     <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
                             Loan Status
                         </label>
                         <select
                             disabled={isOverdueOnly}
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500 disabled:opacity-50"
+                            className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-brand-500 disabled:opacity-50"
                         >
                             <option value="">All Loans</option>
                             <option value="borrowed">Active Loans</option>
@@ -295,13 +295,12 @@ export default function BorrowingPage({ isOverdueOnly = false, initialCopy = nul
             </Card>
 
             {/* Loans Table */}
-            <Card className="overflow-hidden">
-                <Table
-                    columns={[
+            <Table
+                columns={[
                         {
                             header: 'Loan #',
                             render: (loan) => (
-                                <span className="font-mono font-bold text-slate-700 text-xs">
+                                <span className="font-mono font-bold text-stone-700 text-xs">
                                     #{loan.id}
                                 </span>
                             ),
@@ -310,14 +309,14 @@ export default function BorrowingPage({ isOverdueOnly = false, initialCopy = nul
                             header: 'Borrower',
                             render: (loan) => (
                                 <div className="flex items-center gap-2.5">
-                                    <div className="w-8 h-8 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-xs shrink-0">
+                                    <div className="w-8 h-8 rounded-full bg-stone-100 text-stone-700 flex items-center justify-center font-bold text-xs shrink-0">
                                         {loan.user?.name?.charAt(0).toUpperCase() || 'U'}
                                     </div>
                                     <div>
-                                        <span className="font-bold text-slate-900 block text-xs">
+                                        <span className="font-bold text-stone-900 block text-xs">
                                             {loan.user?.name || 'Unknown User'}
                                         </span>
-                                        <span className="text-[11px] text-slate-500 block">
+                                        <span className="text-[11px] text-stone-500 block">
                                             {loan.user?.email || 'No email'}
                                         </span>
                                     </div>
@@ -328,10 +327,10 @@ export default function BorrowingPage({ isOverdueOnly = false, initialCopy = nul
                             header: 'Book Copy & Barcode',
                             render: (loan) => (
                                 <div>
-                                    <span className="font-bold text-slate-900 block text-xs truncate max-w-xs">
+                                    <span className="font-bold text-stone-900 block text-xs truncate max-w-xs">
                                         {loan.book_copy?.book?.title || 'Unknown Title'}
                                     </span>
-                                    <span className="font-mono text-[11px] text-blue-600 font-semibold">
+                                    <span className="font-mono text-[11px] text-brand-600 font-semibold">
                                         {loan.book_copy?.barcode || 'No barcode'}
                                     </span>
                                 </div>
@@ -340,7 +339,7 @@ export default function BorrowingPage({ isOverdueOnly = false, initialCopy = nul
                         {
                             header: 'Borrowed Date',
                             render: (loan) => (
-                                <span className="text-xs text-slate-600">
+                                <span className="text-xs text-stone-600">
                                     {formatDate(loan.borrowed_at)}
                                 </span>
                             ),
@@ -355,11 +354,11 @@ export default function BorrowingPage({ isOverdueOnly = false, initialCopy = nul
                                             <Badge variant={status.variant} size="xs" dot>
                                                 {status.label}
                                             </Badge>
-                                            <span className="text-[11px] font-semibold text-slate-500">
+                                            <span className="text-[11px] font-semibold text-stone-500">
                                                 {status.daysText}
                                             </span>
                                         </div>
-                                        <span className="text-[10px] text-slate-400 block font-mono">
+                                        <span className="text-[11px] text-stone-400 block font-mono">
                                             Due: {formatDate(loan.due_at)}
                                         </span>
                                     </div>
@@ -397,36 +396,35 @@ export default function BorrowingPage({ isOverdueOnly = false, initialCopy = nul
                             ? 'Great news! There are currently no overdue books.'
                             : 'No borrowing transactions found matching the selected filters.'
                     }
+                    footer={
+                        pagination.last_page > 1 ? (
+                            <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-t border-stone-200 bg-stone-50/50 text-xs text-stone-600">
+                                <span>
+                                    Showing page <strong className="text-stone-900">{pagination.current_page}</strong> of{' '}
+                                    <strong className="text-stone-900">{pagination.last_page}</strong> ({pagination.total} total)
+                                </span>
+                                <div className="flex items-center gap-1.5">
+                                    <Button
+                                        variant="secondary"
+                                        size="sm"
+                                        disabled={pagination.current_page <= 1}
+                                        onClick={() => fetchLoans(pagination.current_page - 1)}
+                                    >
+                                        Previous
+                                    </Button>
+                                    <Button
+                                        variant="secondary"
+                                        size="sm"
+                                        disabled={pagination.current_page >= pagination.last_page}
+                                        onClick={() => fetchLoans(pagination.current_page + 1)}
+                                    >
+                                        Next
+                                    </Button>
+                                </div>
+                            </div>
+                        ) : null
+                    }
                 />
-
-                {/* Pagination */}
-                {pagination.last_page > 1 && (
-                    <div className="flex items-center justify-between px-6 py-4 border-t border-slate-200 text-xs text-slate-600">
-                        <span>
-                            Showing page <strong className="text-slate-900">{pagination.current_page}</strong> of{' '}
-                            <strong className="text-slate-900">{pagination.last_page}</strong> ({pagination.total} total)
-                        </span>
-                        <div className="flex items-center gap-1.5">
-                            <Button
-                                variant="secondary"
-                                size="sm"
-                                disabled={pagination.current_page <= 1}
-                                onClick={() => fetchLoans(pagination.current_page - 1)}
-                            >
-                                Previous
-                            </Button>
-                            <Button
-                                variant="secondary"
-                                size="sm"
-                                disabled={pagination.current_page >= pagination.last_page}
-                                onClick={() => fetchLoans(pagination.current_page + 1)}
-                            >
-                                Next
-                            </Button>
-                        </div>
-                    </div>
-                )}
-            </Card>
 
             {/* Issue Loan Modal */}
             <Modal
@@ -438,14 +436,14 @@ export default function BorrowingPage({ isOverdueOnly = false, initialCopy = nul
             >
                 <form onSubmit={handleIssueLoan} className="space-y-4">
                     <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
                             Select Available Book Copy *
                         </label>
                         <select
                             required
                             value={issueForm.book_copy_id}
                             onChange={(e) => setIssueForm({ ...issueForm, book_copy_id: e.target.value })}
-                            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                            className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-brand-500"
                         >
                             <option value="">-- Choose Available Copy --</option>
                             {availableCopies.map((c) => (
@@ -457,14 +455,14 @@ export default function BorrowingPage({ isOverdueOnly = false, initialCopy = nul
                     </div>
 
                     <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
                             Select Borrower (Member) *
                         </label>
                         <select
                             required
                             value={issueForm.user_id}
                             onChange={(e) => setIssueForm({ ...issueForm, user_id: e.target.value })}
-                            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                            className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-brand-500"
                         >
                             <option value="">-- Choose Member --</option>
                             {membersList.map((m) => (
@@ -494,35 +492,35 @@ export default function BorrowingPage({ isOverdueOnly = false, initialCopy = nul
 
                     {/* Quick Due Date Presets */}
                     <div>
-                        <span className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">
+                        <span className="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-1.5">
                             Quick Loan Period:
                         </span>
                         <div className="flex gap-2">
                             <button
                                 type="button"
                                 onClick={() => setPresetDays(7)}
-                                className="px-3 py-1 rounded-lg bg-slate-100 text-xs font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                                className="px-3 py-1 rounded-lg bg-stone-100 text-xs font-bold text-stone-700 hover:bg-brand-50 hover:text-brand-600 transition-colors"
                             >
                                 7 Days
                             </button>
                             <button
                                 type="button"
                                 onClick={() => setPresetDays(14)}
-                                className="px-3 py-1 rounded-lg bg-slate-100 text-xs font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                                className="px-3 py-1 rounded-lg bg-stone-100 text-xs font-bold text-stone-700 hover:bg-brand-50 hover:text-brand-600 transition-colors"
                             >
                                 14 Days (Standard)
                             </button>
                             <button
                                 type="button"
                                 onClick={() => setPresetDays(30)}
-                                className="px-3 py-1 rounded-lg bg-slate-100 text-xs font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                                className="px-3 py-1 rounded-lg bg-stone-100 text-xs font-bold text-stone-700 hover:bg-brand-50 hover:text-brand-600 transition-colors"
                             >
                                 30 Days (Extended)
                             </button>
                         </div>
                     </div>
 
-                    <div className="flex justify-end gap-2 pt-4 border-t border-slate-100">
+                    <div className="flex justify-end gap-2 pt-4 border-t border-stone-100">
                         <Button variant="secondary" onClick={() => setIsIssueModalOpen(false)}>
                             Cancel
                         </Button>
@@ -543,10 +541,10 @@ export default function BorrowingPage({ isOverdueOnly = false, initialCopy = nul
             >
                 {selectedLoan && (
                     <form onSubmit={handleReturnLoan} className="space-y-4">
-                        <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
-                            <p className="font-bold text-slate-900">{selectedLoan.book_copy?.book?.title}</p>
-                            <p className="text-slate-600 font-mono">Barcode: {selectedLoan.book_copy?.barcode}</p>
-                            <p className="text-slate-600">Borrower: {selectedLoan.user?.name}</p>
+                        <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs space-y-1">
+                            <p className="font-bold text-stone-900">{selectedLoan.book_copy?.book?.title}</p>
+                            <p className="text-stone-600 font-mono">Barcode: {selectedLoan.book_copy?.barcode}</p>
+                            <p className="text-stone-600">Borrower: {selectedLoan.user?.name}</p>
                         </div>
 
                         <Input
@@ -557,7 +555,7 @@ export default function BorrowingPage({ isOverdueOnly = false, initialCopy = nul
                             onChange={(e) => setReturnForm({ ...returnForm, returned_at: e.target.value })}
                         />
 
-                        <div className="flex justify-end gap-2 pt-4 border-t border-slate-100">
+                        <div className="flex justify-end gap-2 pt-4 border-t border-stone-100">
                             <Button variant="secondary" onClick={() => setIsReturnModalOpen(false)}>
                                 Cancel
                             </Button>

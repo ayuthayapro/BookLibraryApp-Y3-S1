@@ -27,7 +27,7 @@ import { booksService } from '../../services/booksService';
 import { useToast } from '../../app/ToastContext';
 import { formatDate, toSafeArray, extractPagination } from '../../lib/utils';
 
-export default function InventoryPage({ onNavigateToScanner }) {
+export default function InventoryPage({ initialSearch = '', onClearInitialSearch, onNavigateToScanner }) {
     const { showToast } = useToast();
 
     // Data states
@@ -37,9 +37,16 @@ export default function InventoryPage({ onNavigateToScanner }) {
     const [pagination, setPagination] = useState({ current_page: 1, last_page: 1, total: 0 });
 
     // Filter states
-    const [search, setSearch] = useState('');
+    const [search, setSearch] = useState(initialSearch);
     const [statusFilter, setStatusFilter] = useState('');
     const [conditionFilter, setConditionFilter] = useState('');
+
+    useEffect(() => {
+        if (initialSearch) {
+            setSearch(initialSearch);
+            onClearInitialSearch?.();
+        }
+    }, [initialSearch]);
 
     // Modal states
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -250,9 +257,9 @@ export default function InventoryPage({ onNavigateToScanner }) {
             const charCode = code.charCodeAt(i);
             const w1 = (charCode % 3) + 1;
             const w2 = ((charCode * 3) % 4) + 1;
-            bars.push(<rect key={`b1-${i}`} x={x} y="0" width={w1 * 2} height="60" fill="#0f172a" />);
+            bars.push(<rect key={`b1-${i}`} x={x} y="0" width={w1 * 2} height="60" fill="#1d1b18" />);
             x += (w1 * 2) + 2;
-            bars.push(<rect key={`b2-${i}`} x={x} y="0" width={w2 * 2} height="60" fill="#0f172a" />);
+            bars.push(<rect key={`b2-${i}`} x={x} y="0" width={w2 * 2} height="60" fill="#1d1b18" />);
             x += (w2 * 2) + 3;
         }
 
@@ -264,15 +271,15 @@ export default function InventoryPage({ onNavigateToScanner }) {
     };
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 animate-in fade-in duration-200">
             {/* Header & Quick stats banner */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-                        <Layers className="w-7 h-7 text-blue-600" />
+                    <h1 className="text-xl sm:text-2xl font-semibold text-stone-900 tracking-tight flex items-center gap-2">
+                        <Layers className="w-7 h-7 text-brand-600" />
                         Inventory & Physical Copies
                     </h1>
-                    <p className="text-sm text-slate-500 mt-1">
+                    <p className="text-sm text-stone-500 mt-1">
                         Track physical shelf copies, barcodes, wear condition, and borrowing availability.
                     </p>
                 </div>
@@ -304,7 +311,7 @@ export default function InventoryPage({ onNavigateToScanner }) {
             </div>
 
             {/* Filter controls */}
-            <Card className="p-4">
+            <Card className="p-4 sm:p-5">
                 <form onSubmit={handleSearchSubmit} className="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
                     <div className="md:col-span-2">
                         <Input
@@ -315,13 +322,13 @@ export default function InventoryPage({ onNavigateToScanner }) {
                         />
                     </div>
                     <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
                             Status
                         </label>
                         <select
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                            className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-brand-500"
                         >
                             <option value="">All Statuses</option>
                             <option value="available">Available on Shelf</option>
@@ -329,13 +336,13 @@ export default function InventoryPage({ onNavigateToScanner }) {
                         </select>
                     </div>
                     <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
                             Condition
                         </label>
                         <select
                             value={conditionFilter}
                             onChange={(e) => setConditionFilter(e.target.value)}
-                            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                            className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-brand-500"
                         >
                             <option value="">All Conditions</option>
                             <option value="new">New / Mint</option>
@@ -348,24 +355,23 @@ export default function InventoryPage({ onNavigateToScanner }) {
             </Card>
 
             {/* Copies Table */}
-            <Card className="overflow-hidden">
-                <Table
-                    columns={[
+            <Table
+                columns={[
                         {
                             header: 'Barcode / ID',
                             render: (item) => (
                                 <div className="flex items-center gap-2">
-                                    <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 font-mono text-xs">
+                                    <div className="w-8 h-8 rounded-lg bg-stone-100 flex items-center justify-center text-stone-600 font-mono text-xs">
                                         <Barcode className="w-4 h-4" />
                                     </div>
                                     <div>
                                         <div className="flex items-center gap-1.5">
-                                            <span className="font-mono font-bold text-slate-900 text-xs">
+                                            <span className="font-mono font-bold text-stone-900 text-xs">
                                                 {item.barcode}
                                             </span>
                                             <button
                                                 onClick={() => copyToClipboard(item.barcode)}
-                                                className="text-slate-400 hover:text-slate-600"
+                                                className="text-stone-400 hover:text-stone-600"
                                                 title="Copy barcode"
                                             >
                                                 {copiedBarcode === item.barcode ? (
@@ -375,7 +381,7 @@ export default function InventoryPage({ onNavigateToScanner }) {
                                                 )}
                                             </button>
                                         </div>
-                                        <span className="text-[10px] text-slate-400 font-mono">
+                                        <span className="text-[11px] text-stone-400 font-mono">
                                             Copy #{item.id}
                                         </span>
                                     </div>
@@ -386,10 +392,10 @@ export default function InventoryPage({ onNavigateToScanner }) {
                             header: 'Book Title',
                             render: (item) => (
                                 <div>
-                                    <span className="font-bold text-slate-900 block truncate max-w-xs">
+                                    <span className="font-bold text-stone-900 block truncate max-w-xs">
                                         {item.book?.title || 'Unknown Title'}
                                     </span>
-                                    <span className="text-xs text-slate-500">
+                                    <span className="text-xs text-stone-500">
                                         ISBN: {item.book?.isbn || 'N/A'} • {item.book?.category?.name || 'General'}
                                     </span>
                                 </div>
@@ -430,7 +436,7 @@ export default function InventoryPage({ onNavigateToScanner }) {
                         {
                             header: 'Added',
                             render: (item) => (
-                                <span className="text-xs text-slate-500">
+                                <span className="text-xs text-stone-500">
                                     {formatDate(item.created_at)}
                                 </span>
                             ),
@@ -442,14 +448,14 @@ export default function InventoryPage({ onNavigateToScanner }) {
                                 <div className="flex items-center justify-end gap-1.5">
                                     <button
                                         onClick={() => openBarcodeLabel(item)}
-                                        className="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                                        className="p-1.5 text-stone-500 hover:text-brand-600 hover:bg-brand-50 rounded-lg transition-colors"
                                         title="Print Barcode Label"
                                     >
                                         <Printer className="w-4 h-4" />
                                     </button>
                                     <button
                                         onClick={() => openEditModal(item)}
-                                        className="p-1.5 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors"
+                                        className="p-1.5 text-stone-500 hover:text-stone-800 hover:bg-stone-100 rounded-lg transition-colors"
                                         title="Edit Condition"
                                     >
                                         <Edit className="w-4 h-4" />
@@ -457,7 +463,7 @@ export default function InventoryPage({ onNavigateToScanner }) {
                                     <button
                                         onClick={() => setDeleteCandidate(item)}
                                         disabled={!item.is_available && item.status !== 'available'}
-                                        className="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors disabled:opacity-30 disabled:pointer-events-none"
+                                        className="p-1.5 text-stone-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors disabled:opacity-30 disabled:pointer-events-none"
                                         title="Delete Copy"
                                     >
                                         <Trash2 className="w-4 h-4" />
@@ -470,36 +476,35 @@ export default function InventoryPage({ onNavigateToScanner }) {
                     keyExtractor={(item) => item.id}
                     loading={loading}
                     emptyMessage="No physical copies found matching your criteria."
+                    footer={
+                        pagination.last_page > 1 ? (
+                            <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-t border-stone-200 bg-stone-50/50 text-xs text-stone-600">
+                                <span>
+                                    Showing page <strong className="text-stone-900">{pagination.current_page}</strong> of{' '}
+                                    <strong className="text-stone-900">{pagination.last_page}</strong> ({pagination.total} total)
+                                </span>
+                                <div className="flex items-center gap-1.5">
+                                    <Button
+                                        variant="secondary"
+                                        size="sm"
+                                        disabled={pagination.current_page <= 1}
+                                        onClick={() => fetchCopies(pagination.current_page - 1)}
+                                    >
+                                        Previous
+                                    </Button>
+                                    <Button
+                                        variant="secondary"
+                                        size="sm"
+                                        disabled={pagination.current_page >= pagination.last_page}
+                                        onClick={() => fetchCopies(pagination.current_page + 1)}
+                                    >
+                                        Next
+                                    </Button>
+                                </div>
+                            </div>
+                        ) : null
+                    }
                 />
-
-                {/* Pagination */}
-                {pagination.last_page > 1 && (
-                    <div className="flex items-center justify-between px-6 py-4 border-t border-slate-200 text-xs text-slate-600">
-                        <span>
-                            Showing page <strong className="text-slate-900">{pagination.current_page}</strong> of{' '}
-                            <strong className="text-slate-900">{pagination.last_page}</strong> ({pagination.total} total)
-                        </span>
-                        <div className="flex items-center gap-1.5">
-                            <Button
-                                variant="secondary"
-                                size="sm"
-                                disabled={pagination.current_page <= 1}
-                                onClick={() => fetchCopies(pagination.current_page - 1)}
-                            >
-                                Previous
-                            </Button>
-                            <Button
-                                variant="secondary"
-                                size="sm"
-                                disabled={pagination.current_page >= pagination.last_page}
-                                onClick={() => fetchCopies(pagination.current_page + 1)}
-                            >
-                                Next
-                            </Button>
-                        </div>
-                    </div>
-                )}
-            </Card>
 
             {/* Add Single Copy Modal */}
             <Modal
@@ -511,14 +516,14 @@ export default function InventoryPage({ onNavigateToScanner }) {
             >
                 <form onSubmit={handleAddCopy} className="space-y-4">
                     <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
                             Select Book Title *
                         </label>
                         <select
                             required
                             value={addForm.book_id}
                             onChange={(e) => setAddForm({ ...addForm, book_id: e.target.value })}
-                            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                            className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-brand-500"
                         >
                             <option value="">-- Choose Book Title --</option>
                             {(booksList || []).map((b) => (
@@ -537,13 +542,13 @@ export default function InventoryPage({ onNavigateToScanner }) {
                     />
 
                     <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
                             Physical Condition
                         </label>
                         <select
                             value={addForm.condition}
                             onChange={(e) => setAddForm({ ...addForm, condition: e.target.value })}
-                            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                            className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-brand-500"
                         >
                             <option value="new">New / Mint</option>
                             <option value="good">Good</option>
@@ -552,7 +557,7 @@ export default function InventoryPage({ onNavigateToScanner }) {
                         </select>
                     </div>
 
-                    <div className="flex justify-end gap-2 pt-4 border-t border-slate-100">
+                    <div className="flex justify-end gap-2 pt-4 border-t border-stone-100">
                         <Button variant="secondary" onClick={() => setIsAddModalOpen(false)}>
                             Cancel
                         </Button>
@@ -573,14 +578,14 @@ export default function InventoryPage({ onNavigateToScanner }) {
             >
                 <form onSubmit={handleBulkAdd} className="space-y-4">
                     <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
                             Target Book Title *
                         </label>
                         <select
                             required
                             value={bulkForm.book_id}
                             onChange={(e) => setBulkForm({ ...bulkForm, book_id: e.target.value })}
-                            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                            className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-brand-500"
                         >
                             <option value="">-- Choose Book Title --</option>
                             {(booksList || []).map((b) => (
@@ -609,13 +614,13 @@ export default function InventoryPage({ onNavigateToScanner }) {
                     />
 
                     <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
                             Initial Physical Condition
                         </label>
                         <select
                             value={bulkForm.condition}
                             onChange={(e) => setBulkForm({ ...bulkForm, condition: e.target.value })}
-                            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                            className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-brand-500"
                         >
                             <option value="new">New / Mint</option>
                             <option value="good">Good</option>
@@ -624,7 +629,7 @@ export default function InventoryPage({ onNavigateToScanner }) {
                         </select>
                     </div>
 
-                    <div className="flex justify-end gap-2 pt-4 border-t border-slate-100">
+                    <div className="flex justify-end gap-2 pt-4 border-t border-stone-100">
                         <Button variant="secondary" onClick={() => setIsBulkModalOpen(false)}>
                             Cancel
                         </Button>
@@ -651,13 +656,13 @@ export default function InventoryPage({ onNavigateToScanner }) {
                     />
 
                     <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
                             Condition
                         </label>
                         <select
                             value={editForm.condition}
                             onChange={(e) => setEditForm({ ...editForm, condition: e.target.value })}
-                            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                            className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-brand-500"
                         >
                             <option value="new">New / Mint</option>
                             <option value="good">Good</option>
@@ -666,7 +671,7 @@ export default function InventoryPage({ onNavigateToScanner }) {
                         </select>
                     </div>
 
-                    <div className="flex justify-end gap-2 pt-4 border-t border-slate-100">
+                    <div className="flex justify-end gap-2 pt-4 border-t border-stone-100">
                         <Button variant="secondary" onClick={() => setIsEditModalOpen(false)}>
                             Cancel
                         </Button>
@@ -688,32 +693,32 @@ export default function InventoryPage({ onNavigateToScanner }) {
                 {selectedCopy && (
                     <div className="space-y-6">
                         {/* Printable Label Preview Card */}
-                        <div className="p-6 bg-white border-2 border-dashed border-slate-300 rounded-2xl flex flex-col items-center justify-center text-center shadow-xs">
-                            <span className="text-xs uppercase font-extrabold tracking-widest text-slate-400 mb-1">
+                        <div className="p-6 bg-white border-2 border-dashed border-stone-300 rounded-2xl flex flex-col items-center justify-center text-center shadow-xs">
+                            <span className="text-xs uppercase font-extrabold tracking-widest text-stone-400 mb-1">
                                 Book Library Central
                             </span>
-                            <h4 className="font-extrabold text-slate-900 text-sm max-w-sm truncate">
+                            <h4 className="font-extrabold text-stone-900 text-sm max-w-sm truncate">
                                 {selectedCopy.book?.title}
                             </h4>
-                            <p className="text-[11px] text-slate-500 mb-3">
+                            <p className="text-[11px] text-stone-500 mb-3">
                                 ISBN: {selectedCopy.book?.isbn || 'N/A'} • Copy ID: #{selectedCopy.id}
                             </p>
 
                             {/* Barcode SVG */}
-                            <div className="bg-slate-50 p-3 rounded-lg border border-slate-200 w-full flex flex-col items-center">
+                            <div className="bg-stone-50 p-3 rounded-lg border border-stone-200 w-full flex flex-col items-center">
                                 {renderSvgBarcode(selectedCopy.barcode)}
-                                <span className="font-mono font-black text-slate-900 tracking-wider text-sm mt-1">
+                                <span className="font-mono font-black text-stone-900 tracking-wider text-sm mt-1">
                                     {selectedCopy.barcode}
                                 </span>
                             </div>
 
-                            <div className="flex items-center gap-4 text-xs font-semibold text-slate-600 mt-3">
-                                <span>Condition: <strong className="text-slate-900">{selectedCopy.condition}</strong></span>
-                                <span>Format: <strong className="text-slate-900">CODE-128</strong></span>
+                            <div className="flex items-center gap-4 text-xs font-semibold text-stone-600 mt-3">
+                                <span>Condition: <strong className="text-stone-900">{selectedCopy.condition}</strong></span>
+                                <span>Format: <strong className="text-stone-900">CODE-128</strong></span>
                             </div>
                         </div>
 
-                        <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                        <div className="flex justify-end gap-2 pt-2 border-t border-stone-100">
                             <Button variant="secondary" onClick={() => setIsBarcodeModalOpen(false)}>
                                 Close
                             </Button>

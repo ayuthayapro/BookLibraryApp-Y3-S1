@@ -32,10 +32,16 @@ class LoanSeeder extends Seeder
             ]
         );
 
-        $copies = BookCopy::take(3)->get();
+        $copies = BookCopy::orderBy('id')->get();
+        $members = User::whereIn('email', ['student@example.com', 'laura.schmidt@example.net'])
+            ->get();
+
+        if ($members->isEmpty()) {
+            $members = collect([$member]);
+        }
 
         if ($copies->count() >= 3) {
-            // 1 active loan
+            // 1 active loan (recent)
             Loan::firstOrCreate(
                 [
                     'user_id' => $member->id,
@@ -79,6 +85,59 @@ class LoanSeeder extends Seeder
                     'status' => 'overdue',
                 ]
             );
+        }
+
+        // Seed realistic 14-day circulation history using available copies
+        $availableCopies = BookCopy::available()->orderBy('id')->get()->values();
+        if ($availableCopies->isNotEmpty()) {
+            $recentHistory = [
+                ['borrowAgo' => 13, 'returnAgo' => 9,  'status' => 'returned'],
+                ['borrowAgo' => 13, 'returnAgo' => 6,  'status' => 'returned'],
+                ['borrowAgo' => 12, 'returnAgo' => 5,  'status' => 'returned'],
+                ['borrowAgo' => 11, 'returnAgo' => 4,  'status' => 'returned'],
+                ['borrowAgo' => 10, 'returnAgo' => 3,  'status' => 'returned'],
+                ['borrowAgo' => 10, 'returnAgo' => 2,  'status' => 'returned'],
+                ['borrowAgo' => 9,  'returnAgo' => 1,  'status' => 'returned'],
+                ['borrowAgo' => 8,  'returnAgo' => 1,  'status' => 'returned'],
+                ['borrowAgo' => 7,  'returnAgo' => 0,  'status' => 'returned'],
+                ['borrowAgo' => 6,  'returnAgo' => 0,  'status' => 'returned'],
+                ['borrowAgo' => 5,  'returnAgo' => 2,  'status' => 'returned'],
+                ['borrowAgo' => 4,  'returnAgo' => 1,  'status' => 'returned'],
+                ['borrowAgo' => 2,  'returnAgo' => null, 'status' => 'borrowed'],
+                ['borrowAgo' => 1,  'returnAgo' => null, 'status' => 'borrowed'],
+                ['borrowAgo' => 0,  'returnAgo' => null, 'status' => 'borrowed'],
+            ];
+
+            foreach ($recentHistory as $idx => $entry) {
+                $copy = $availableCopies[$idx % $availableCopies->count()];
+                $borrower = $members[$idx % $members->count()];
+                $borrowedDate = now()->subDays($entry['borrowAgo'])->format('Y-m-d');
+                $dueDate = now()->subDays($entry['borrowAgo'])->addDays(14)->format('Y-m-d');
+                $returnedDate = $entry['returnAgo'] !== null
+                    ? now()->subDays($entry['returnAgo'])->format('Y-m-d')
+                    : null;
+
+                // Avoid creating duplicate active loans on the same copy
+                if ($returnedDate === null && Loan::where('book_copy_id', $copy->id)->whereNull('returned_at')->exists()) {
+                    continue;
+                }
+
+                $exists = Loan::where('book_copy_id', $copy->id)
+                    ->whereDate('borrowed_at', $borrowedDate)
+                    ->exists();
+
+                if (! $exists) {
+                    Loan::create([
+                        'user_id' => $borrower->id,
+                        'book_copy_id' => $copy->id,
+                        'issued_by' => $librarian->id,
+                        'borrowed_at' => $borrowedDate,
+                        'due_at' => $dueDate,
+                        'returned_at' => $returnedDate,
+                        'status' => $entry['status'],
+                    ]);
+                }
+            }
         }
     }
 }

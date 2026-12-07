@@ -101,14 +101,14 @@ export default function GoogleBooksPage({ onImportSuccess }) {
     };
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 animate-in fade-in duration-200">
             {/* Header */}
             <div>
-                <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-                    <Globe className="w-7 h-7 text-blue-600" />
+                <h1 className="text-xl sm:text-2xl font-semibold text-stone-900 tracking-tight flex items-center gap-2">
+                    <Globe className="w-7 h-7 text-brand-600" />
                     Google Books Online Catalog Sync
                 </h1>
-                <p className="text-sm text-slate-500 mt-1">
+                <p className="text-sm text-stone-500 mt-1">
                     Search millions of official titles, retrieve metadata and covers, and import directly into the library inventory.
                 </p>
             </div>
@@ -137,7 +137,7 @@ export default function GoogleBooksPage({ onImportSuccess }) {
 
                     {/* Quick suggestion chips */}
                     <div className="flex items-center gap-2 flex-wrap text-xs">
-                        <span className="font-bold text-slate-500">Popular Queries:</span>
+                        <span className="font-bold text-stone-500">Popular Queries:</span>
                         {['Clean Code', 'Artificial Intelligence', 'Data Science', 'Laravel', 'Design Patterns'].map((chip) => (
                             <button
                                 key={chip}
@@ -149,7 +149,7 @@ export default function GoogleBooksPage({ onImportSuccess }) {
                                         setTotalItems(res.total_items || res.data?.total_items || 0);
                                     }).catch(() => {});
                                 }}
-                                className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors font-medium"
+                                className="px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 hover:bg-brand-50 hover:text-brand-600 transition-colors font-medium"
                             >
                                 {chip}
                             </button>
@@ -162,7 +162,7 @@ export default function GoogleBooksPage({ onImportSuccess }) {
             {results.length > 0 && (
                 <div>
                     <div className="flex items-center justify-between mb-4">
-                        <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                        <span className="text-xs font-bold text-stone-500 uppercase tracking-wider">
                             Found {totalItems} titles in Google Books database
                         </span>
                     </div>
@@ -171,40 +171,40 @@ export default function GoogleBooksPage({ onImportSuccess }) {
                         {results.map((book) => {
                             const isImported = importedIds.has(book.google_book_id || book.id);
                             return (
-                                <Card key={book.google_book_id || book.id} className="p-5 flex flex-col justify-between hover:border-slate-300 transition-all">
+                                <Card key={book.google_book_id || book.id} className="p-5 flex flex-col justify-between hover:border-stone-300 transition-all">
                                     <div className="flex gap-4">
                                         {book.thumbnail ? (
                                             <img
                                                 src={book.thumbnail}
                                                 alt={book.title}
-                                                className="w-20 h-28 object-cover rounded-lg shadow-xs shrink-0 border border-slate-200"
+                                                className="w-20 h-28 object-cover rounded-lg shadow-xs shrink-0 border border-stone-200"
                                             />
                                         ) : (
-                                            <div className="w-20 h-28 rounded-lg bg-slate-100 flex items-center justify-center text-slate-400 shrink-0 border border-slate-200">
+                                            <div className="w-20 h-28 rounded-lg bg-stone-100 flex items-center justify-center text-stone-400 shrink-0 border border-stone-200">
                                                 <BookOpen className="w-8 h-8" />
                                             </div>
                                         )}
 
                                         <div className="flex-1 min-w-0">
-                                            <h4 className="font-black text-slate-900 text-sm line-clamp-2" title={book.title}>
+                                            <h4 className="font-black text-stone-900 text-sm line-clamp-2" title={book.title}>
                                                 {book.title}
                                             </h4>
-                                            <p className="text-xs text-slate-500 mt-0.5 line-clamp-1">
+                                            <p className="text-xs text-stone-500 mt-0.5 line-clamp-1">
                                                 {Array.isArray(book.authors) ? book.authors.join(', ') : (book.authors || 'Unknown')}
                                             </p>
-                                            <div className="flex items-center gap-2 mt-2 text-[11px] text-slate-400">
+                                            <div className="flex items-center gap-2 mt-2 text-[11px] text-stone-400">
                                                 <span>{book.published_year || 'N/A'}</span>
                                                 {book.page_count && <span>• {book.page_count} p.</span>}
                                             </div>
                                             {book.isbn && (
-                                                <span className="font-mono text-[10px] text-blue-600 block mt-1">
+                                                <span className="font-mono text-[11px] text-brand-600 block mt-1">
                                                     ISBN: {book.isbn}
                                                 </span>
                                             )}
                                         </div>
                                     </div>
 
-                                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                                    <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between">
                                         {isImported ? (
                                             <Badge variant="success" size="xs" icon={Check}>
                                                 Imported
@@ -225,7 +225,7 @@ export default function GoogleBooksPage({ onImportSuccess }) {
                                                 href={book.info_link}
                                                 target="_blank"
                                                 rel="noreferrer"
-                                                className="text-slate-400 hover:text-slate-600 p-1"
+                                                className="text-stone-400 hover:text-stone-600 p-1"
                                                 title="View on Google Books"
                                             >
                                                 <ExternalLink className="w-4 h-4" />
@@ -245,25 +245,25 @@ export default function GoogleBooksPage({ onImportSuccess }) {
                 onClose={() => setIsImportModalOpen(false)}
                 title="Import Book into Library"
                 description="This will register the book title and generate initial physical copies in your inventory."
-                size="md"
+                maxWidth="max-w-md"
             >
                 {selectedBook && (
                     <form onSubmit={handleConfirmImport} className="space-y-4">
-                        <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                            <span className="font-extrabold text-slate-900 block text-sm">{selectedBook.title}</span>
-                            <span className="text-slate-500">
+                        <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs">
+                            <span className="font-semibold text-stone-900 block text-sm">{selectedBook.title}</span>
+                            <span className="text-stone-500 mt-0.5 block">
                                 {Array.isArray(selectedBook.authors) ? selectedBook.authors.join(', ') : selectedBook.authors}
                             </span>
                         </div>
 
                         <div>
-                            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                            <label className="block text-xs font-semibold text-stone-700 mb-1.5">
                                 Assign Classification Category
                             </label>
                             <select
                                 value={importForm.category_id}
                                 onChange={(e) => setImportForm({ ...importForm, category_id: e.target.value })}
-                                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                                className="w-full min-h-10 rounded-xl border border-stone-300 hover:border-stone-400 bg-white px-3.5 py-2 text-sm text-stone-900 transition-colors focus:outline-hidden focus:border-brand-500"
                             >
                                 <option value="">-- Choose Category (Optional) --</option>
                                 {categories.map((c) => (
@@ -285,13 +285,13 @@ export default function GoogleBooksPage({ onImportSuccess }) {
                         />
 
                         <div>
-                            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                            <label className="block text-xs font-semibold text-stone-700 mb-1.5">
                                 Physical Condition of Stock
                             </label>
                             <select
                                 value={importForm.condition}
                                 onChange={(e) => setImportForm({ ...importForm, condition: e.target.value })}
-                                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                                className="w-full min-h-10 rounded-xl border border-stone-300 hover:border-stone-400 bg-white px-3.5 py-2 text-sm text-stone-900 transition-colors focus:outline-hidden focus:border-brand-500"
                             >
                                 <option value="new">New / Mint</option>
                                 <option value="good">Good</option>
@@ -299,8 +299,8 @@ export default function GoogleBooksPage({ onImportSuccess }) {
                             </select>
                         </div>
 
-                        <div className="flex justify-end gap-2 pt-4 border-t border-slate-100">
-                            <Button variant="secondary" onClick={() => setIsImportModalOpen(false)}>
+                        <div className="flex justify-end gap-2.5 pt-4 border-t border-stone-100">
+                            <Button variant="secondary" type="button" onClick={() => setIsImportModalOpen(false)}>
                                 Cancel
                             </Button>
                             <Button type="submit" variant="primary" loading={importing}>

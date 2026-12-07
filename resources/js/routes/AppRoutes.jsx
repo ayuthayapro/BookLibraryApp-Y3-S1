@@ -25,6 +25,7 @@ export default function AppRoutes() {
     // Cross-page payload state
     const [scannedCopyForLoan, setScannedCopyForLoan] = useState(null);
     const [bookForSummary, setBookForSummary] = useState(null);
+    const [inventorySearch, setInventorySearch] = useState('');
     const [quickAddBookTrigger, setQuickAddBookTrigger] = useState(false);
 
     // Fetch overdue count for badge indicator
@@ -39,13 +40,13 @@ export default function AppRoutes() {
     // Loading screen while checking initial session token
     if (loading) {
         return (
-            <div className="min-h-screen bg-slate-900 flex flex-col items-center justify-center text-white">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center animate-pulse mb-4 shadow-lg shadow-blue-500/30">
-                    <span className="text-xl font-black">B</span>
+            <div role="status" className="min-h-screen bg-brand-950 flex flex-col items-center justify-center text-white">
+                <div className="w-14 h-14 rounded-xl bg-brand-600 ring-1 ring-white/15 flex items-center justify-center animate-pulse mb-5">
+                    <span className="font-display text-2xl font-semibold">B</span>
                 </div>
-                <div className="flex items-center gap-2 text-slate-400 text-xs font-semibold">
-                    <span className="w-2 h-2 rounded-full bg-blue-500 animate-ping"></span>
-                    <span>Connecting to Library Portal...</span>
+                <div className="flex items-center gap-2 text-stone-300 text-sm font-medium">
+                    <span className="w-2 h-2 rounded-full bg-brass-400 animate-ping"></span>
+                    <span>Opening the library…</span>
                 </div>
             </div>
         );
@@ -80,15 +81,19 @@ export default function AppRoutes() {
         setActiveTab('ai');
     };
 
+    const handleManageCopies = (book) => {
+        setInventorySearch(book?.title || '');
+        setActiveTab('inventory');
+    };
+
     // Render active tab view
     const renderActiveContent = () => {
         switch (activeTab) {
             case 'dashboard':
                 return (
                     <DashboardPage
-                        onNavigate={(tab) => setActiveTab(tab)}
+                        onNavigateTab={(tab) => setActiveTab(tab)}
                         onQuickAddBook={handleQuickAddBook}
-                        onQuickScan={handleQuickScanBarcode}
                     />
                 );
 
@@ -97,7 +102,8 @@ export default function AppRoutes() {
                     <BooksPage
                         initialAddOpen={quickAddBookTrigger}
                         onAddModalClosed={() => setQuickAddBookTrigger(false)}
-                        onSummarizeBook={handleSummarizeBook}
+                        onManageCopies={handleManageCopies}
+                        onAiSummarize={handleSummarizeBook}
                     />
                 );
 
@@ -107,6 +113,8 @@ export default function AppRoutes() {
             case 'inventory':
                 return (
                     <InventoryPage
+                        initialSearch={inventorySearch}
+                        onClearInitialSearch={() => setInventorySearch('')}
                         onNavigateToScanner={() => setActiveTab('barcodes')}
                     />
                 );
@@ -159,9 +167,8 @@ export default function AppRoutes() {
             default:
                 return (
                     <DashboardPage
-                        onNavigate={(tab) => setActiveTab(tab)}
+                        onNavigateTab={(tab) => setActiveTab(tab)}
                         onQuickAddBook={handleQuickAddBook}
-                        onQuickScan={handleQuickScanBarcode}
                     />
                 );
         }

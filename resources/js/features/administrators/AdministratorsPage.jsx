@@ -156,15 +156,15 @@ export default function AdministratorsPage() {
     };
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 animate-in fade-in duration-200">
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+                    <h1 className="text-xl sm:text-2xl font-semibold text-stone-900 tracking-tight flex items-center gap-2">
                         <ShieldCheck className="w-7 h-7 text-purple-600" />
                         Super-Admin Roles & Access Control
                     </h1>
-                    <p className="text-sm text-slate-500 mt-1">
+                    <p className="text-sm text-stone-500 mt-1">
                         Configure role-based access control (RBAC), assign system permissions, and enforce administrative gates.
                     </p>
                 </div>
@@ -190,7 +190,7 @@ export default function AdministratorsPage() {
 
             {/* System Roles Grid */}
             <div>
-                <h3 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider mb-3">
+                <h3 className="text-sm font-extrabold text-stone-900 uppercase tracking-wider mb-3">
                     Configured System Roles
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -198,7 +198,7 @@ export default function AdministratorsPage() {
                         <Card key={r.id || r.name} className="p-5 flex flex-col justify-between">
                             <div>
                                 <div className="flex items-center justify-between mb-2">
-                                    <h4 className="font-extrabold text-slate-900 text-base capitalize">
+                                    <h4 className="font-extrabold text-stone-900 text-base capitalize">
                                         {r.display_name || r.name}
                                     </h4>
                                     <Badge 
@@ -208,15 +208,15 @@ export default function AdministratorsPage() {
                                         {r.name.toUpperCase()}
                                     </Badge>
                                 </div>
-                                <p className="text-xs text-slate-500 min-h-8">
+                                <p className="text-xs text-stone-500 min-h-8">
                                     {r.description || `Standard system access for ${r.name}.`}
                                 </p>
                             </div>
-                            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                            <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
                                 <span>
-                                    <strong className="text-slate-800">{r.permissions ? r.permissions.length : 0}</strong> permissions
+                                    <strong className="text-stone-800">{r.permissions ? r.permissions.length : 0}</strong> permissions
                                 </span>
-                                <span className="font-mono text-[10px] text-slate-400">
+                                <span className="font-mono text-[11px] text-stone-400">
                                     Role ID #{r.id}
                                 </span>
                             </div>
@@ -227,13 +227,13 @@ export default function AdministratorsPage() {
 
             {/* User Assignment Station */}
             <Card className="p-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-stone-100">
                     <div>
-                        <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-                            <Key className="w-5 h-5 text-blue-600" />
+                        <h3 className="text-base font-extrabold text-stone-900 flex items-center gap-2">
+                            <Key className="w-5 h-5 text-brand-600" />
                             User Privilege Assignment
                         </h3>
-                        <p className="text-xs text-slate-500 mt-0.5">
+                        <p className="text-xs text-stone-500 mt-0.5">
                             Select a user to review and update their granted roles and direct capabilities.
                         </p>
                     </div>
@@ -242,7 +242,7 @@ export default function AdministratorsPage() {
                         <select
                             value={selectedUserId}
                             onChange={handleMemberChange}
-                            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 font-semibold focus:outline-hidden focus:ring-2 focus:ring-blue-500 min-w-60"
+                            className="rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 font-semibold focus:outline-hidden focus:ring-2 focus:ring-brand-500 min-w-60"
                         >
                             <option value="">-- Select Member / Staff --</option>
                             {(Array.isArray(members) ? members : []).map((m) => (
@@ -268,7 +268,7 @@ export default function AdministratorsPage() {
                     <div className="pt-6 space-y-6">
                         {/* Roles checkboxes */}
                         <div>
-                            <span className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                            <span className="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">
                                 Assign System Roles
                             </span>
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -287,7 +287,7 @@ export default function AdministratorsPage() {
                                             className={`p-3.5 rounded-xl border-2 cursor-pointer transition-all flex items-start gap-3 ${
                                                 isAssigned
                                                     ? 'border-purple-600 bg-purple-50/40 text-purple-950 shadow-xs'
-                                                    : 'border-slate-200 bg-white hover:border-slate-300'
+                                                    : 'border-stone-200 bg-white hover:border-stone-300'
                                             }`}
                                         >
                                             <input
@@ -297,10 +297,10 @@ export default function AdministratorsPage() {
                                                 className="mt-0.5 rounded-md text-purple-600 focus:ring-purple-500 pointer-events-none"
                                             />
                                             <div>
-                                                <h5 className="font-extrabold text-xs capitalize text-slate-900">
+                                                <h5 className="font-extrabold text-xs capitalize text-stone-900">
                                                     {r.display_name || r.name}
                                                 </h5>
-                                                <p className="text-[11px] text-slate-500 mt-0.5">
+                                                <p className="text-[11px] text-stone-500 mt-0.5">
                                                     {r.description || `Grants ${r.name} capabilities`}
                                                 </p>
                                             </div>
@@ -312,7 +312,7 @@ export default function AdministratorsPage() {
 
                         {/* Direct Granular Permissions Checklist */}
                         <div>
-                            <span className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                            <span className="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">
                                 Direct Granular Permissions
                             </span>
                             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
@@ -323,8 +323,8 @@ export default function AdministratorsPage() {
                                             key={p.name}
                                             className={`p-2.5 rounded-xl border flex items-center gap-2.5 cursor-pointer text-xs font-semibold transition-colors ${
                                                 isGranted
-                                                    ? 'border-blue-500 bg-blue-50/50 text-blue-900'
-                                                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                                                    ? 'border-brand-500 bg-brand-50/50 text-brand-900'
+                                                    : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'
                                             }`}
                                         >
                                             <input
@@ -337,7 +337,7 @@ export default function AdministratorsPage() {
                                                         setSelectedUserPermissions(selectedUserPermissions.filter((name) => name !== p.name));
                                                     }
                                                 }}
-                                                className="rounded-md text-blue-600 focus:ring-blue-500"
+                                                className="rounded-md text-brand-600 focus:ring-brand-500"
                                             />
                                             <span className="truncate" title={p.display_name || p.name}>
                                                 {p.display_name || p.name}
@@ -384,12 +384,12 @@ export default function AdministratorsPage() {
                     />
 
                     <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                        <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">
                             Bind Default Permissions
                         </label>
-                        <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto p-2 border border-slate-200 rounded-xl bg-slate-50 text-xs">
+                        <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto p-2 border border-stone-200 rounded-xl bg-stone-50 text-xs">
                             {(Array.isArray(permissions) ? permissions : []).map((p) => (
-                                <label key={p.name} className="flex items-center gap-2 cursor-pointer font-medium text-slate-800">
+                                <label key={p.name} className="flex items-center gap-2 cursor-pointer font-medium text-stone-800">
                                     <input
                                         type="checkbox"
                                         checked={newRoleForm.permissions.includes(p.name)}
@@ -400,7 +400,7 @@ export default function AdministratorsPage() {
                                                 setNewRoleForm({ ...newRoleForm, permissions: newRoleForm.permissions.filter((n) => n !== p.name) });
                                             }
                                         }}
-                                        className="rounded-md text-blue-600 focus:ring-blue-500"
+                                        className="rounded-md text-brand-600 focus:ring-brand-500"
                                     />
                                     <span className="truncate">{p.name}</span>
                                 </label>
@@ -408,7 +408,7 @@ export default function AdministratorsPage() {
                         </div>
                     </div>
 
-                    <div className="flex justify-end gap-2 pt-4 border-t border-slate-100">
+                    <div className="flex justify-end gap-2 pt-4 border-t border-stone-100">
                         <Button variant="secondary" onClick={() => setIsCreateRoleModalOpen(false)}>
                             Cancel
                         </Button>

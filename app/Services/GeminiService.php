@@ -95,7 +95,7 @@ class GeminiService
         }
 
         // 2. If asking for book synopsis JSON
-        if (str_contains($prompt, 'strictly valid JSON object with keys: synopsis, key_themes')) {
+        if (str_contains($prompt, '"synopsis"') && str_contains($prompt, '"key_themes"')) {
             return json_encode([
                 'synopsis' => 'An insightful overview of core concepts and principles. Explores practical techniques, foundational theory, and real-world implementation strategies.',
                 'key_themes' => ['Foundational Theory', 'Practical Architecture', 'Best Practices'],
@@ -142,7 +142,8 @@ class GeminiService
 
         $prefContext = $preferences ? "User interests/preferences: {$preferences}." : '';
 
-        $prompt = <<<PROMPT
+        if (! empty($this->apiKey)) {
+            $prompt = <<<PROMPT
 You are a knowledgeable library AI recommender.
 {$historyContext}
 {$prefContext}
@@ -160,34 +161,119 @@ Return strictly valid JSON array of objects with the following keys for each boo
 Do not wrap in markdown quotes if possible, output pure JSON.
 PROMPT;
 
-        $rawResponse = $this->generateText($prompt, ['temperature' => 0.5]);
-        $parsed = $this->extractJsonArray($rawResponse);
+            $rawResponse = $this->generateText($prompt, ['temperature' => 0.5]);
+            $parsed = $this->extractJsonArray($rawResponse);
 
-        if (! empty($parsed)) {
-            return [
-                'user_id' => $user->id,
-                'based_on_history' => ! empty($historyTitles),
-                'recommendations' => $parsed,
-            ];
+            if (! empty($parsed)) {
+                return [
+                    'user_id' => $user->id,
+                    'based_on_history' => ! empty($historyTitles),
+                    'recommendations' => $parsed,
+                ];
+            }
         }
+
+        // Smart database/catalog recommendations without needing an external API key
+        $recommendations = $this->generateCatalogRecommendations($user, $preferences);
 
         return [
             'user_id' => $user->id,
             'based_on_history' => ! empty($historyTitles),
-            'raw_text' => $rawResponse,
-            'recommendations' => [
-                [
-                    'title' => 'The Pragmatic Programmer',
-                    'author' => 'Andrew Hunt, David Thomas',
-                    'genre' => 'Software Engineering',
-                    'reason' => 'Classic programming guide recommended for developers.',
-                ],
-                [
-                    'title' => 'Clean Code',
-                    'author' => 'Robert C. Martin',
-                    'genre' => 'Software Engineering',
-                    'reason' => 'Essential reading for maintainable code structure.',
-                ],
+            'recommendations' => $recommendations,
+        ];
+    }
+
+    /**
+     * Generate smart database-driven recommendations based on user loans and catalog.
+     *
+     * @return array<int, array<string, string>>
+     */
+    public function generateCatalogRecommendations(User $user, ?string $preferences = null): array
+    {
+        $borrowedLoans = $user->loans()->with('bookCopy.book.category')->get();
+        $borrowedBookIds = $borrowedLoans->pluck('bookCopy.book_id')->filter()->unique()->all();
+        $borrowedCategoryIds = $borrowedLoans->pluck('bookCopy.book.category_id')->filter()->unique()->all();
+
+        $query = Book::with('category')->whereNotIn('id', $borrowedBookIds);
+
+        // 1. If user provided preferences, prioritize matching titles or categories
+        if (! empty($preferences)) {
+            $pref = strtolower(trim($preferences));
+            $matchedBooks = (clone $query)->where(function ($q) use ($pref) {
+                $q->whereRaw('LOWER(title) LIKE ?', ["%{$pref}%"])
+                    ->orWhereRaw('LOWER(authors) LIKE ?', ["%{$pref}%"])
+                    ->orWhereHas('category', function ($cq) use ($pref) {
+                        $cq->whereRaw('LOWER(name) LIKE ?', ["%{$pref}%"]);
+                    });
+            })->limit(5)->get();
+
+            if ($matchedBooks->isNotEmpty()) {
+                return $matchedBooks->map(function (Book $book) use ($preferences): array {
+                    return [
+                        'title' => $book->title,
+                        'author' => $book->authors ?? 'Unknown Author',
+                        'genre' => $book->category?->name ?? 'General',
+                        'reason' => "Recommended based on your interest in '{$preferences}'.",
+                    ];
+                })->all();
+            }
+        }
+
+        // 2. If user has borrowed books before, recommend from the same categories
+        if (! empty($borrowedCategoryIds)) {
+            $categoryMatches = (clone $query)
+                ->whereIn('category_id', $borrowedCategoryIds)
+                ->limit(4)
+                ->get();
+
+            if ($categoryMatches->isNotEmpty()) {
+                return $categoryMatches->map(function (Book $book): array {
+                    $categoryName = $book->category?->name ?? 'this genre';
+
+                    return [
+                        'title' => $book->title,
+                        'author' => $book->authors ?? 'Unknown Author',
+                        'genre' => $categoryName,
+                        'reason' => "Recommended because you previously borrowed books in {$categoryName}.",
+                    ];
+                })->all();
+            }
+        }
+
+        // 3. Fallback to catalog books (latest additions)
+        $catalogBooks = (clone $query)->latest()->limit(3)->get();
+        if ($catalogBooks->isNotEmpty()) {
+            return $catalogBooks->map(function (Book $book): array {
+                $categoryName = $book->category?->name ?? 'General';
+
+                return [
+                    'title' => $book->title,
+                    'author' => $book->authors ?? 'Unknown Author',
+                    'genre' => $categoryName,
+                    'reason' => 'Popular selection from our library catalog.',
+                ];
+            })->all();
+        }
+
+        // 4. Default curated reading list if database catalog is empty
+        return [
+            [
+                'title' => 'Design Patterns: Elements of Reusable Object-Oriented Software',
+                'author' => 'Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides',
+                'genre' => 'Software Architecture',
+                'reason' => 'A foundational work that teaches universal design patterns for building scalable software systems.',
+            ],
+            [
+                'title' => 'The Pragmatic Programmer: Your Journey to Mastery',
+                'author' => 'David Thomas, Andrew Hunt',
+                'genre' => 'Programming',
+                'reason' => 'Practical career and technical advice covering best practices from code structure to debugging.',
+            ],
+            [
+                'title' => 'Clean Code: A Handbook of Agile Software Craftsmanship',
+                'author' => 'Robert C. Martin',
+                'genre' => 'Software Engineering',
+                'reason' => 'Essential reading for any software engineer looking to write readable, maintainable code.',
             ],
         ];
     }
@@ -199,44 +285,55 @@ PROMPT;
      */
     public function summarizeBook(Book $book): array
     {
-        $categoryName = $book->category?->name ?? 'Uncategorized';
+        $categoryName = $book->category?->name ?? 'General Literature';
         $title = $book->title;
-        $authors = $book->authors ?? 'Unknown';
-        $description = $book->description ?? 'No description provided';
+        $authors = $book->authors ?? 'Unknown Author';
+        $description = trim((string) ($book->description ?? ''));
 
-        $prompt = <<<PROMPT
+        if (! empty($this->apiKey)) {
+            $descContext = $description !== '' ? $description : 'No description provided';
+            $prompt = <<<PROMPT
 You are an expert literary assistant.
 Analyze this book:
 Title: {$title}
 Author(s): {$authors}
 Category: {$categoryName}
-Description: {$description}
+Description: {$descContext}
 
-Return strictly a valid JSON object with the following schema:
-{
-  "synopsis": "Concise 2-3 paragraph summary of the book",
-  "key_themes": ["Theme 1", "Theme 2", "Theme 3"],
-  "target_audience": "Who should read this book",
-  "difficulty_level": "Beginner | Intermediate | Advanced"
-}
+Return strictly a valid JSON object with keys: synopsis, key_themes (array of 3-5 short strings), target_audience, difficulty_level ("Beginner", "Intermediate", or "Advanced").
 Do not add any text before or after the JSON.
 PROMPT;
 
-        $rawResponse = $this->generateText($prompt, ['temperature' => 0.4]);
-        $parsed = $this->extractJsonObject($rawResponse);
+            $rawResponse = $this->generateText($prompt, ['temperature' => 0.4]);
+            $parsed = $this->extractJsonObject($rawResponse);
 
-        if (! empty($parsed)) {
-            return array_merge(['book_id' => $book->id, 'title' => $book->title], $parsed);
+            if (! empty($parsed) && ! empty($parsed['synopsis'])) {
+                return array_merge(['book_id' => $book->id, 'title' => $book->title], $parsed);
+            }
         }
+
+        $synopsis = $description !== ''
+            ? "\"{$title}\" by {$authors} ({$categoryName}): {$description} This title is a key resource in the library's {$categoryName} collection, offering structured insights and practical perspectives for readers."
+            : "\"{$title}\" by {$authors} is a featured title in the library's {$categoryName} collection. It provides a comprehensive exploration of core concepts, practical techniques, and real-world applications within {$categoryName}.";
+
+        $themes = array_values(array_unique(array_filter([
+            $categoryName,
+            str_contains(strtolower($title.$description), 'algorithm') ? 'Algorithms & Problem Solving' : null,
+            str_contains(strtolower($title.$description), 'design') ? 'Architecture & Design' : null,
+            str_contains(strtolower($title.$description), 'code') ? 'Software Craftsmanship' : null,
+            str_contains(strtolower($title.$description), 'intelligence') ? 'Artificial Intelligence' : null,
+            str_contains(strtolower($title.$description), 'database') ? 'Data Management' : null,
+            'Core Principles',
+            'Practical Application',
+        ])));
 
         return [
             'book_id' => $book->id,
             'title' => $book->title,
-            'synopsis' => "{$book->title} by {$book->authors} explores topics within {$categoryName}. Highly regarded in its field.",
-            'key_themes' => [$categoryName, 'Learning', 'Reference'],
-            'target_audience' => 'Students and professionals interested in '.$categoryName,
+            'synopsis' => $synopsis,
+            'key_themes' => array_slice($themes, 0, 4),
+            'target_audience' => "Students, researchers, and readers interested in {$categoryName}",
             'difficulty_level' => 'Intermediate',
-            'raw_text' => $rawResponse,
         ];
     }
 
