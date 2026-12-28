@@ -235,7 +235,7 @@ export default function BooksPage({ initialAddOpen = false, onAddModalClosed, on
                         >
                             <div>
                                 <div className="flex justify-between items-start gap-2 mb-2">
-                                    <Badge variant="primary" size="xs">
+                                    <Badge variant="accent" size="xs">
                                         {book.category?.name || 'General'}
                                     </Badge>
                                     {book.isbn && (

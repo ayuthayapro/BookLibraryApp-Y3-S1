@@ -257,9 +257,9 @@ export default function InventoryPage({ initialSearch = '', onClearInitialSearch
             const charCode = code.charCodeAt(i);
             const w1 = (charCode % 3) + 1;
             const w2 = ((charCode * 3) % 4) + 1;
-            bars.push(<rect key={`b1-${i}`} x={x} y="0" width={w1 * 2} height="60" fill="#1d1b18" />);
+            bars.push(<rect key={`b1-${i}`} x={x} y="0" width={w1 * 2} height="60" fill="#1a1b22" />);
             x += (w1 * 2) + 2;
-            bars.push(<rect key={`b2-${i}`} x={x} y="0" width={w2 * 2} height="60" fill="#1d1b18" />);
+            bars.push(<rect key={`b2-${i}`} x={x} y="0" width={w2 * 2} height="60" fill="#1a1b22" />);
             x += (w2 * 2) + 3;
         }
 

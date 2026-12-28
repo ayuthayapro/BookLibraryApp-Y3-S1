@@ -3,12 +3,14 @@ import { cn } from '../../lib/utils';
 
 export default function Badge({ children, variant = 'default', size = 'sm', className = '' }) {
     const variants = {
-        default: 'bg-stone-100 text-stone-700 border-stone-200',
-        primary: 'bg-brand-50 text-brand-700 border-brand-200',
-        success: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        default: 'bg-[var(--color-surface-muted)] text-[var(--color-text-secondary)] border-[var(--color-border-subtle)]',
+        primary: 'bg-[var(--color-primary-soft)] text-[var(--color-on-primary-soft)] border-brand-200',
+        info: 'bg-[var(--color-info-soft)] text-[var(--color-on-info-soft)] border-brand-200/60',
+        accent: 'bg-[var(--color-accent-soft)] text-[var(--color-on-accent-soft)] border-transparent',
+        success: 'bg-[var(--color-success-soft)] text-[var(--color-on-success-soft)] border-emerald-200',
         warning: 'bg-amber-50 text-amber-800 border-amber-200',
-        danger: 'bg-rose-50 text-rose-700 border-rose-200',
-        purple: 'bg-purple-50 text-purple-700 border-purple-200',
+        danger: 'bg-[var(--color-error-soft)] text-[var(--color-on-error-soft)] border-[var(--color-error-border-soft)]',
+        purple: 'bg-[var(--color-primary-soft)] text-[var(--color-on-primary-soft)] border-brand-200',
     };
 
     const sizes = {

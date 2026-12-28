@@ -7,45 +7,121 @@
 @source '../views/**/*.blade.php';
 
 /* ==========================================================================
-   BookLibrary — "Royal Crimson & Gold" design system (RUPP Crest Palette)
-   Warm ivory neutrals (stone) + royal crimson (brand) + crest gold (brass).
+   BookLibrary — Material Indigo & Mint design system
+   Cool lavender-gray neutrals (stone) + indigo (brand) + mint accent (brass).
    Every page already uses these scales, so changing tokens here re-skins
    the whole app.
    ========================================================================== */
+:root {
+  /* Brand and navigation */
+  --color-primary: #3f51b5;
+  --color-on-primary: #ffffff;
+  --color-primary-soft: #dee0ff;
+  --color-on-primary-soft: #00105c;
+
+  /* Backgrounds and surfaces */
+  --color-background: #f7f8fc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #efedf6; /* Assistant bubbles, loan tabs */
+  --color-progress-track: #e9e7f0;
+
+  /* Text, icons, and borders */
+  --color-text: #1a1b22;
+  --color-text-secondary: #454652;
+  --color-border: #c5c5d4;
+
+  /* Category chips and AI badge */
+  --color-accent-soft: #8df5e4;
+  --color-on-accent-soft: #00201c;
+
+  /* Availability and loan status */
+  --color-success: #2e7d32;
+  --color-success-soft: #c8ffbf;
+  --color-on-success-soft: #002204;
+  --color-info-soft: #d6e3ff;
+  --color-on-info-soft: #001b3d;
+
+  /* Errors, unavailable books, and overdue loans */
+  --color-error: #c62828;
+  --color-error-soft: #ffdad6;
+  --color-on-error-soft: #93000e;
+
+  /* Translucent colors */
+  --color-header-translucent: rgb(247 248 252 / 95%);
+  --color-cover-background: rgb(222 224 255 / 50%);
+  --color-border-subtle: rgb(197 197 212 / 50%);
+  --color-border-faint: rgb(197 197 212 / 40%);
+  --color-error-border-soft: rgb(198 40 40 / 20%);
+  --color-placeholder: rgb(69 70 82 / 60%);
+  --color-placeholder-strong: rgb(69 70 82 / 70%);
+  --color-typing-dot-strong: rgb(69 70 82 / 60%);
+  --color-typing-dot-medium: rgb(69 70 82 / 45%);
+  --color-typing-dot-light: rgb(69 70 82 / 30%);
+}
+
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
     --font-display: 'Fraunces', ui-serif, 'Iowan Old Style', Georgia, 'Times New Roman', serif;
 
-    /* Brand: RUPP crest crimson */
-    --color-brand-50: #fef2f2;
-    --color-brand-100: #fee2e2;
-    --color-brand-200: #fecaca;
-    --color-brand-300: #fca5a5;
-    --color-brand-400: #ef4444;
-    --color-brand-500: #dc2626;
-    --color-brand-600: #b91c1c;
-    --color-brand-700: #991b1b;
-    --color-brand-800: #7f1d1d;
-    --color-brand-900: #5c1212;
-    --color-brand-950: #3b0808;
+    /* Brand: Material Indigo anchored at #3f51b5 / #dee0ff / #00105c */
+    --color-brand-50: #f0f1ff;
+    --color-brand-100: #dee0ff;
+    --color-brand-200: #c0c6ff;
+    --color-brand-300: #99a3f5;
+    --color-brand-400: #6e7cd8;
+    --color-brand-500: #5363c8;
+    --color-brand-600: #3f51b5;
+    --color-brand-700: #334296;
+    --color-brand-800: #263278;
+    --color-brand-900: #161f5e;
+    --color-brand-950: #00105c;
 
-    /* Neutrals: warm parchment -> ink */
-    --color-stone-50: #faf8f3;
-    --color-stone-100: #f3efe6;
-    --color-stone-200: #e6e0d2;
-    --color-stone-300: #d2cab8;
-    --color-stone-400: #a39c8c;
-    --color-stone-500: #7a7467;
-    --color-stone-600: #5b564b;
-    --color-stone-700: #423e36;
-    --color-stone-800: #2b2823;
-    --color-stone-900: #1d1b17;
-    --color-stone-950: #110f0c;
+    /* Neutrals: cool lavender-slate anchored at #f7f8fc / #efedf6 / #c5c5d4 / #454652 / #1a1b22 */
+    --color-stone-50: #f7f8fc;
+    --color-stone-100: #efedf6;
+    --color-stone-200: #e2e2ea;
+    --color-stone-300: #c5c5d4;
+    --color-stone-400: #9394a6;
+    --color-stone-500: #666778;
+    --color-stone-600: #454652;
+    --color-stone-700: #343540;
+    --color-stone-800: #252630;
+    --color-stone-900: #1a1b22;
+    --color-stone-950: #111218;
 
-    /* Gold accent from crest */
-    --color-brass-400: #facc15;
-    --color-brass-500: #eab308;
+    /* Accent: soft mint-teal */
+    --color-brass-400: #8df5e4;
+    --color-brass-500: #4fd1be;
+
+    /* Success: aligned to #2e7d32 / #c8ffbf / #002204 */
+    --color-emerald-50: #c8ffbf;
+    --color-emerald-100: #b2f5a8;
+    --color-emerald-200: #9ae590;
+    --color-emerald-500: #2e7d32;
+    --color-emerald-600: #2e7d32;
+    --color-emerald-700: #246427;
+    --color-emerald-800: #002204;
+    --color-emerald-950: #002204;
+
+    /* Error: aligned to #c62828 / #ffdad6 / #93000e */
+    --color-rose-50: #ffdad6;
+    --color-rose-100: #ffdad6;
+    --color-rose-200: rgb(198 40 40 / 20%);
+    --color-rose-400: #dc5454;
+    --color-rose-500: #c62828;
+    --color-rose-600: #c62828;
+    --color-rose-700: #93000e;
+    --color-rose-800: #93000e;
+
+    /* Harmonized purple scale (Gemini AI & Administrators pages) mapped to Indigo palette */
+    --color-purple-50: #f0f1ff;
+    --color-purple-100: #dee0ff;
+    --color-purple-200: #c0c6ff;
+    --color-purple-500: #5363c8;
+    --color-purple-600: #3f51b5;
+    --color-purple-700: #334296;
+    --color-purple-950: #00105c;
 
     /* Legibility: the app leans heavily on text-xs, so give it a bit more air */
     --text-xs: 0.8125rem;
@@ -57,13 +133,13 @@
     --radius-2xl: 0.875rem;
     --radius-3xl: 1.25rem;
 
-    /* Soft, warm shadows */
-    --shadow-2xs: 0 1px 1px rgb(60 44 10 / 0.04);
-    --shadow-xs: 0 1px 2px rgb(60 44 10 / 0.06), 0 0 0 1px rgb(60 44 10 / 0.015);
-    --shadow-sm: 0 1px 3px rgb(60 44 10 / 0.08), 0 1px 2px rgb(60 44 10 / 0.05);
-    --shadow-md: 0 6px 16px -4px rgb(60 44 10 / 0.12), 0 2px 4px rgb(60 44 10 / 0.05);
-    --shadow-xl: 0 18px 40px -12px rgb(40 30 8 / 0.22);
-    --shadow-2xl: 0 28px 60px -16px rgb(30 22 6 / 0.35);
+    /* Soft, cool shadows */
+    --shadow-2xs: 0 1px 1px rgb(26 27 34 / 0.04);
+    --shadow-xs: 0 1px 2px rgb(26 27 34 / 0.06), 0 0 0 1px rgb(26 27 34 / 0.02);
+    --shadow-sm: 0 1px 3px rgb(26 27 34 / 0.08), 0 1px 2px rgb(26 27 34 / 0.05);
+    --shadow-md: 0 6px 16px -4px rgb(26 27 34 / 0.12), 0 2px 4px rgb(26 27 34 / 0.05);
+    --shadow-xl: 0 18px 40px -12px rgb(26 27 34 / 0.22);
+    --shadow-2xl: 0 28px 60px -16px rgb(17 18 24 / 0.35);
 }
 
 @layer base {
@@ -73,8 +149,8 @@
     }
 
     body {
-        background-color: var(--color-stone-50);
-        color: var(--color-stone-900);
+        background-color: var(--color-background);
+        color: var(--color-text);
         font-feature-settings: 'cv11', 'ss01';
         text-rendering: optimizeLegibility;
     }
@@ -88,8 +164,8 @@
     h4, h5, h6 { letter-spacing: -0.005em; }
 
     ::selection {
-        background: var(--color-brand-200);
-        color: var(--color-brand-950);
+        background: var(--color-primary-soft);
+        color: var(--color-on-primary-soft);
     }
 
     /* Consistent, visible keyboard focus everywhere */
@@ -102,11 +178,11 @@
         accent-color: var(--color-brand-600);
     }
     :where(input, select, textarea):focus {
-        border-color: var(--color-brand-500);
-        box-shadow: 0 0 0 3px rgb(185 28 28 / 0.18);
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px rgb(63 81 181 / 0.18);
     }
     :where(input, select, textarea)::placeholder {
-        color: var(--color-stone-400);
+        color: var(--color-placeholder);
     }
     :where(button, [role='button']):not(:disabled) { cursor: pointer; }
     :where(button, input, select, textarea):disabled { cursor: not-allowed; }
@@ -152,7 +228,7 @@
     to { background-position: -200% 0; }
 }
 @utility skeleton {
-    background: linear-gradient(90deg, var(--color-stone-100) 25%, var(--color-stone-200) 37%, var(--color-stone-100) 63%);
+    background: linear-gradient(90deg, var(--color-surface-muted) 25%, var(--color-progress-track) 37%, var(--color-surface-muted) 63%);
     background-size: 400% 100%;
     animation: shimmer 1.6s ease-in-out infinite;
     border-radius: var(--radius-lg);

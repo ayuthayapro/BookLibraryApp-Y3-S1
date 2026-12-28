@@ -173,7 +173,7 @@ export default function GeminiAiPage({ initialBookForSummary = null }) {
                                     className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-bold text-xs ${
                                         m.role === 'user'
                                             ? 'bg-brand-600 text-white'
-                                            : 'bg-purple-600 text-white'
+                                            : 'bg-[var(--color-accent-soft)] text-[var(--color-on-accent-soft)]'
                                     }`}
                                 >
                                     {m.role === 'user' ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
@@ -182,7 +182,7 @@ export default function GeminiAiPage({ initialBookForSummary = null }) {
                                     className={`p-4 rounded-2xl text-sm leading-relaxed ${
                                         m.role === 'user'
                                             ? 'bg-brand-600 text-white rounded-tr-xs shadow-xs'
-                                            : 'bg-white text-stone-900 border border-stone-200 rounded-tl-xs shadow-xs'
+                                            : 'bg-[var(--color-surface-muted)] text-stone-900 border border-[var(--color-border-subtle)] rounded-tl-xs shadow-xs'
                                     }`}
                                 >
                                     <p className="whitespace-pre-wrap">{m.content}</p>
@@ -191,11 +191,15 @@ export default function GeminiAiPage({ initialBookForSummary = null }) {
                         ))}
                         {chatLoading && (
                             <div className="flex gap-3 max-w-xl">
-                                <div className="w-8 h-8 rounded-full bg-purple-600 text-white flex items-center justify-center shrink-0">
+                                <div className="w-8 h-8 rounded-full bg-[var(--color-accent-soft)] text-[var(--color-on-accent-soft)] flex items-center justify-center shrink-0">
                                     <Bot className="w-4 h-4" />
                                 </div>
-                                <div className="p-4 rounded-2xl bg-white border border-stone-200 text-stone-400 text-sm flex items-center gap-2">
-                                    <Sparkles className="w-4 h-4 animate-spin text-purple-600" />
+                                <div className="p-4 rounded-2xl rounded-tl-xs bg-[var(--color-surface-muted)] border border-[var(--color-border-subtle)] text-stone-600 text-sm flex items-center gap-2">
+                                    <span className="flex items-center gap-1" aria-hidden="true">
+                                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-typing-dot-strong)] animate-bounce" />
+                                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-typing-dot-medium)] animate-bounce [animation-delay:150ms]" />
+                                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-typing-dot-light)] animate-bounce [animation-delay:300ms]" />
+                                    </span>
                                     <span>Gemini is thinking...</span>
                                 </div>
                             </div>
@@ -356,7 +360,7 @@ export default function GeminiAiPage({ initialBookForSummary = null }) {
                                             <span className="text-xs font-bold text-stone-500 uppercase tracking-wider block mb-2">Key Themes</span>
                                             <div className="flex gap-2 flex-wrap">
                                                 {(Array.isArray(summaryResult.key_themes) ? summaryResult.key_themes : []).map((t, i) => (
-                                                    <Badge key={i} variant="purple" size="xs">{t}</Badge>
+                                                    <Badge key={i} variant="accent" size="xs">{t}</Badge>
                                                 ))}
                                             </div>
                                         </div>

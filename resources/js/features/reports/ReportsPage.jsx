@@ -288,7 +288,7 @@ export default function ReportsPage() {
                                         <span>{c.label}</span>
                                         <span>{count} units ({pct}%)</span>
                                     </div>
-                                    <div className="w-full bg-stone-100 rounded-full h-2.5 overflow-hidden">
+                                    <div className="w-full bg-[var(--color-progress-track)] rounded-full h-2.5 overflow-hidden">
                                         <div
                                             className={`h-2.5 rounded-full ${c.color} transition-all duration-500`}
                                             style={{ width: `${pct}%` }}
@@ -317,7 +317,7 @@ export default function ReportsPage() {
                                     <span className="font-bold text-stone-900 text-sm">
                                         {cat.name}
                                     </span>
-                                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-50 text-brand-700">
+                                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--color-accent-soft)] text-[var(--color-on-accent-soft)]">
                                         {cat.books_count} titles
                                     </span>
                                 </div>

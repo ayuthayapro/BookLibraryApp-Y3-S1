@@ -33,7 +33,7 @@ export default function Header({
     };
 
     return (
-        <header className="h-16 bg-stone-50/85 backdrop-blur-md border-b border-stone-200 sticky top-0 z-20 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <header className="h-16 bg-[var(--color-header-translucent)] backdrop-blur-md border-b border-[var(--color-border-subtle)] sticky top-0 z-20 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
             {/* Left: mobile menu + title */}
             <div className="flex items-center gap-3 min-w-0">
                 <button

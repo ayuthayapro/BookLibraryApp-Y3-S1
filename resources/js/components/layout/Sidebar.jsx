@@ -67,7 +67,7 @@ export default function Sidebar({ activeTab, setActiveTab, collapsed, setCollaps
             items: [
                 { id: 'reports', label: 'Audit & Reports', icon: FileText },
                 { id: 'google', label: 'Google Books Import', icon: Globe },
-                { id: 'ai', label: 'Gemini AI Tools', icon: Sparkles, badge: 'AI', badgeColor: 'bg-brass-500' },
+                { id: 'ai', label: 'Gemini AI Tools', icon: Sparkles, badge: 'AI', badgeColor: 'bg-[var(--color-accent-soft)]', badgeTextColor: 'text-[var(--color-on-accent-soft)]' },
             ],
         },
     ];
@@ -117,7 +117,7 @@ export default function Sidebar({ activeTab, setActiveTab, collapsed, setCollaps
                     return (
                         <div key={sIdx} className="space-y-0.5">
                             {!collapsed ? (
-                                <p className="px-3 text-[11px] font-semibold tracking-[0.12em] text-stone-500 uppercase mb-1.5">
+                                <p className="px-3 text-[11px] font-semibold tracking-[0.12em] text-brand-200/70 uppercase mb-1.5">
                                     {section.title}
                                 </p>
                             ) : (
@@ -146,13 +146,13 @@ export default function Sidebar({ activeTab, setActiveTab, collapsed, setCollaps
                                         {isActive && (
                                             <span className="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-[3px] rounded-r-full bg-brass-400" />
                                         )}
-                                        <Icon className={`w-[18px] h-[18px] shrink-0 ${isActive ? 'text-brass-400' : 'text-stone-500 group-hover:text-stone-300'}`} />
+                                        <Icon className={`w-[18px] h-[18px] shrink-0 ${isActive ? 'text-brass-400' : 'text-stone-400 group-hover:text-stone-300'}`} />
                                         
                                         {!collapsed && (
                                             <>
                                                 <span className="truncate flex-1 text-left">{item.label}</span>
                                                 {item.badge && (
-                                                    <span className={`text-[11px] min-w-5 text-center px-1.5 py-0.5 rounded-full font-bold text-white shrink-0 ${item.badgeColor || 'bg-stone-700'}`}>
+                                                    <span className={`text-[11px] min-w-5 text-center px-1.5 py-0.5 rounded-full font-bold shrink-0 ${item.badgeColor || 'bg-stone-700'} ${item.badgeTextColor || 'text-white'}`}>
                                                         {item.badge}
                                                     </span>
                                                 )}
