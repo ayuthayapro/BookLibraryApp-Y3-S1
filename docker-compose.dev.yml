@@ -1,0 +1,46 @@
+# Local development override:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+#
+# Mounts local source code into the app container, exposes PostgreSQL locally,
+# and runs a Vite HMR dev server on http://localhost:5173.
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    image: book-library-app:dev
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      LOG_LEVEL: debug
+      RUN_MIGRATIONS: "true"
+      RUN_SEED: "${RUN_SEED:-false}"
+    volumes:
+      - .:/var/www/html
+      - app_vendor:/var/www/html/vendor
+      - app_node_modules:/var/www/html/node_modules
+
+  db:
+    ports:
+      - "127.0.0.1:${DB_FORWARD_PORT:-5432}:5432"
+
+  vite:
+    image: node:22-alpine
+    working_dir: /var/www/html
+    environment:
+      LARAVEL_SAIL: "1"
+    command: sh -c "npm ci --prefer-offline && npm run dev -- --host 0.0.0.0 --port 5173"
+    ports:
+      - "${VITE_PORT:-5173}:5173"
+    volumes:
+      - .:/var/www/html
+      - vite_node_modules:/var/www/html/node_modules
+    networks:
+      - book_library
+
+volumes:
+  app_vendor:
+  app_node_modules:
+  vite_node_modules:

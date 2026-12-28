@@ -1,0 +1,53 @@
+# Version control & IDE metadata
+.git
+.gitignore
+.gitattributes
+.github
+.idea
+.vscode
+.cursor
+.codex
+.nova
+.zed
+.DS_Store
+Thumbs.db
+
+# Environment & secrets (never bake into images)
+.env
+.env.*
+auth.json
+
+# Dependencies & build artifacts (built cleanly inside Docker stages)
+node_modules
+vendor
+public/build
+public/hot
+public/storage
+public/fonts-manifest.dev.json
+
+# Runtime caches, logs & local storage data
+bootstrap/cache/*.php
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/framework/testing/*
+storage/app/private/*
+storage/app/public/*
+storage/*.key
+storage/pail
+
+# Tests & local documentation
+tests
+phpunit.xml
+.phpunit.cache
+.phpunit.result.cache
+*.md
+*.docx
+*.log
+boost.json
+
+# Docker orchestration files (keep build cache clean)
+docker-compose*.yml
+compose*.yml
+Dockerfile*
