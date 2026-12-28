@@ -81,6 +81,9 @@ RUN mkdir -p \
 # ------------------------------------------------------------------------------
 FROM node:22-alpine AS frontend_assets
 
+ARG NEON_REALTIME_URL=""
+ARG NEON_AUTH_BASE_URL=""
+
 WORKDIR /app
 
 COPY package.json package-lock.json ./

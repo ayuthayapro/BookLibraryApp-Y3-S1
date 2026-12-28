@@ -26,6 +26,11 @@ fi
 PORT="${PORT:-80}"
 sed "s/__PORT__/${PORT}/g" /etc/nginx/templates/default.conf.template > /etc/nginx/http.d/default.conf
 
+# Support standard DATABASE_URL (Render, Neon, Railway) alongside Laravel's DB_URL
+if [ -z "${DB_URL:-}" ] && [ -n "${DATABASE_URL:-}" ]; then
+    export DB_URL="${DATABASE_URL}"
+fi
+
 # Verify APP_KEY is available from environment or a mounted .env file
 HAS_APP_KEY=0
 if [ -n "${APP_KEY:-}" ]; then
