@@ -15,25 +15,80 @@ class GeminiService
 
     protected string $model;
 
+    protected ?string $gatewayBaseUrl;
+
+    protected ?string $gatewayToken;
+
+    protected string $gatewayModel;
+
     public function __construct()
     {
         $this->baseUrl = (string) config('services.gemini.base_url', 'https://generativelanguage.googleapis.com/v1beta');
         $this->apiKey = config('services.gemini.api_key');
         $this->model = (string) config('services.gemini.model', 'gemini-1.5-flash');
+        $this->gatewayBaseUrl = config('services.neon_ai_gateway.base_url');
+        $this->gatewayToken = config('services.neon_ai_gateway.token');
+        $this->gatewayModel = (string) config('services.neon_ai_gateway.model', 'gpt-4o-mini');
     }
 
     /**
-     * Send a raw prompt to Google Gemini API.
+     * List models from the Neon AI Gateway (/v1/models).
+     *
+     * @return array<string, mixed>
+     */
+    public function listGatewayModels(): array
+    {
+        if (empty($this->gatewayBaseUrl) || empty($this->gatewayToken)) {
+            throw new \RuntimeException('Neon AI Gateway credentials are not configured.');
+        }
+
+        $response = Http::timeout(10)
+            ->withToken($this->gatewayToken)
+            ->get(rtrim($this->gatewayBaseUrl, '/').'/v1/models');
+
+        if (! $response->successful()) {
+            throw new \RuntimeException("Neon AI Gateway /v1/models returned HTTP {$response->status()}");
+        }
+
+        return $response->json() ?? [];
+    }
+
+    /**
+     * Send a raw prompt to Neon AI Gateway (if configured) or Google Gemini API.
      *
      * @param  array<string, mixed>  $options
      */
     public function generateText(string $prompt, array $options = []): string
     {
+        $temperature = (float) ($options['temperature'] ?? 0.7);
+        $maxTokens = (int) ($options['max_tokens'] ?? 1024);
+
+        if (! empty($this->gatewayBaseUrl) && ! empty($this->gatewayToken)) {
+            try {
+                $response = Http::timeout(15)
+                    ->withToken($this->gatewayToken)
+                    ->post(rtrim($this->gatewayBaseUrl, '/').'/v1/chat/completions', [
+                        'model' => $options['model'] ?? $this->gatewayModel,
+                        'messages' => [
+                            ['role' => 'user', 'content' => $prompt],
+                        ],
+                        'temperature' => $temperature,
+                        'max_tokens' => $maxTokens,
+                    ]);
+
+                if ($response->successful()) {
+                    $content = $response->json('choices.0.message.content', '');
+                    if (! empty($content)) {
+                        return trim((string) $content);
+                    }
+                }
+            } catch (\Throwable) {
+                // Fall through to Gemini / local assistant fallback
+            }
+        }
+
         if (! empty($this->apiKey)) {
             try {
-                $temperature = (float) ($options['temperature'] ?? 0.7);
-                $maxTokens = (int) ($options['max_tokens'] ?? 1024);
-
                 $response = Http::withoutVerifying()
                     ->timeout(12)
                     ->post("{$this->baseUrl}/models/{$this->model}:generateContent?key={$this->apiKey}", [

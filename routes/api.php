@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\GoogleBooksController;
 use App\Http\Controllers\Api\InventoryController;
 use App\Http\Controllers\Api\LoanController;
+use App\Http\Controllers\Api\NeonController;
 use App\Http\Controllers\Api\RoleController;
 use App\Http\Controllers\Api\UserController;
 use Illuminate\Http\Request;
@@ -28,6 +29,16 @@ Route::prefix('v1')->group(function () {
     */
     Route::post('/register', [AuthController::class, 'register']);
     Route::post('/login', [AuthController::class, 'login']);
+
+    // Neon Services Endpoints
+    Route::prefix('neon')->group(function () {
+        Route::get('/health', [NeonController::class, 'health']);
+        Route::get('/auth/jwks', [NeonController::class, 'jwks']);
+        Route::post('/auth/verify', [NeonController::class, 'verifyAuthToken']);
+        Route::get('/ai-gateway/models', [NeonController::class, 'aiModels']);
+        Route::post('/realtime/seal', [NeonController::class, 'sealBooksQuery']);
+        Route::post('/storage/upload', [NeonController::class, 'uploadObject']);
+    });
 
     /*
     |--------------------------------------------------------------------------
