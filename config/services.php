@@ -50,4 +50,26 @@ return [
         'base_url' => env('GEMINI_BASE_URL', 'https://generativelanguage.googleapis.com/v1beta'),
     ],
 
+    'neon_auth' => [
+        'base_url' => env('NEON_AUTH_BASE_URL'),
+        'jwks_url' => env('NEON_AUTH_JWKS_URL'),
+    ],
+
+    'neon_ai_gateway' => [
+        'token' => env('NEON_AI_GATEWAY_TOKEN'),
+        'base_url' => env('NEON_AI_GATEWAY_BASE_URL'),
+        'model' => env('NEON_AI_GATEWAY_MODEL', 'gpt-4o-mini'),
+    ],
+
+    'neon_functions' => [
+        'branch_id' => env('NEON_BRANCH_ID'),
+        'host_suffix' => env('NEON_FUNCTION_HOST_SUFFIX'),
+    ],
+
+    'neon_realtime' => [
+        'url' => env('NEON_REALTIME_URL'),
+        'secret' => env('NEON_REALTIME_SECRET'),
+        'database' => env('NEON_REALTIME_DB'),
+    ],
+
 ];
