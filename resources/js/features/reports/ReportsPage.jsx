@@ -41,8 +41,14 @@ export default function ReportsPage() {
                 dashboardService.getPopularBooks(),
             ]);
 
-            setStats(statsRes.data || statsRes);
-            setPopularBooks(toSafeArray(popularRes, 'popular_books'));
+            if (!statsRes.success) {
+                showToast(statsRes.error || 'Failed to load library analytics data', 'error');
+            } else {
+                setStats(statsRes.data || statsRes);
+            }
+            if (popularRes.success) {
+                setPopularBooks(toSafeArray(popularRes, 'popular_books'));
+            }
         } catch (err) {
             showToast('Failed to load library analytics data', 'error');
         } finally {
@@ -66,6 +72,10 @@ export default function ReportsPage() {
         try {
             setExportingInventory(true);
             const res = await booksService.getBooks({ per_page: 200 });
+            if (!res.success) {
+                showToast(res.error || 'Failed to export inventory CSV', 'error');
+                return;
+            }
             const books = toSafeArray(res);
 
             const headers = ['ID', 'Title', 'ISBN', 'Category', 'Published Year', 'Total Copies', 'Available Copies'];
@@ -105,6 +115,10 @@ export default function ReportsPage() {
         try {
             setExportingLoans(true);
             const res = await loansService.getLoans({ per_page: 200 });
+            if (!res.success) {
+                showToast(res.error || 'Failed to export loans CSV', 'error');
+                return;
+            }
             const loans = toSafeArray(res);
 
             const headers = ['Loan ID', 'Borrower Name', 'Borrower Email', 'Book Title', 'Barcode', 'Borrowed Date', 'Due Date', 'Returned Date', 'Status'];

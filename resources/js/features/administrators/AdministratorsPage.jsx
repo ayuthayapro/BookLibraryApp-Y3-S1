@@ -110,16 +110,23 @@ export default function AdministratorsPage() {
 
         try {
             setSavingAssignment(true);
-            await Promise.all([
+            const [rolesRes, permsRes] = await Promise.all([
                 rolesService.assignRolesToUser(selectedUserId, selectedUserRoles),
                 rolesService.assignPermissionsToUser(selectedUserId, selectedUserPermissions),
             ]);
+
+            if (!rolesRes.success || !permsRes.success) {
+                showToast((!rolesRes.success ? rolesRes.error : permsRes.error) || 'Failed to update roles', 'error');
+                return;
+            }
 
             showToast('User security roles & permissions updated successfully', 'success');
 
             // Refresh members in background
             const membersRes = await membersService.getMembers({ per_page: 100 });
-            setMembers(membersRes.data || []);
+            if (membersRes.success) {
+                setMembers(toSafeArray(membersRes));
+            }
         } catch (err) {
             showToast(err.message || 'Failed to update roles', 'error');
         } finally {
@@ -137,12 +144,17 @@ export default function AdministratorsPage() {
 
         try {
             setCreatingRole(true);
-            await rolesService.createRole({
+            const res = await rolesService.createRole({
                 name: newRoleForm.name.toLowerCase().trim().replace(/\s+/g, '-'),
                 display_name: newRoleForm.display_name.trim() || newRoleForm.name,
                 description: newRoleForm.description.trim(),
                 permissions: newRoleForm.permissions,
             });
+
+            if (!res.success) {
+                showToast(res.error || 'Failed to create role', 'error');
+                return;
+            }
 
             showToast('Custom role created successfully', 'success');
             setIsCreateRoleModalOpen(false);

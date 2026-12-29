@@ -15,6 +15,16 @@ export const membersService = {
         return request(`/users/${id}`);
     },
 
+    async createMember(data) {
+        return request('/register', {
+            method: 'POST',
+            body: JSON.stringify({
+                ...data,
+                password_confirmation: data.password_confirmation ?? data.password,
+            }),
+        });
+    },
+
     async updateMember(id, data) {
         return request(`/users/${id}`, {
             method: 'PUT',

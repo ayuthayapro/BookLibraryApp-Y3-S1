@@ -50,7 +50,14 @@ export default function BarcodesPage({ onNavigateToLoan }) {
         try {
             setLoading(true);
             setScanError(null);
-            const copy = await copiesService.getByBarcode(code);
+            const res = await copiesService.getByBarcode(code);
+            if (!res.success || !res.data) {
+                setScannedCopy(null);
+                setScanError(res.error || `No book copy found with barcode "${code}"`);
+                showToast(res.error || 'Barcode not found', 'error');
+                return;
+            }
+            const copy = res.data;
             setScannedCopy(copy);
 
             // Add to session scan history
@@ -75,12 +82,18 @@ export default function BarcodesPage({ onNavigateToLoan }) {
 
         try {
             setReturnLoading(true);
-            await loansService.returnLoan(scannedCopy.active_loan.id);
+            const returnRes = await loansService.returnLoan(scannedCopy.active_loan.id);
+            if (!returnRes.success) {
+                showToast(returnRes.error || 'Failed to return book', 'error');
+                return;
+            }
             showToast('Book successfully returned to inventory!', 'success');
             
             // Refresh scanned copy details
-            const updated = await copiesService.getByBarcode(scannedCopy.barcode);
-            setScannedCopy(updated);
+            const updatedRes = await copiesService.getByBarcode(scannedCopy.barcode);
+            if (updatedRes.success && updatedRes.data) {
+                setScannedCopy(updatedRes.data);
+            }
         } catch (err) {
             showToast(err.message || 'Failed to return book', 'error');
         } finally {

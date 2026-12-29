@@ -102,7 +102,7 @@ class AiAssistantController extends Controller
             'message' => 'required|string|max:1000',
             'history' => 'sometimes|array',
             'history.*.role' => 'required_with:history|string|in:user,assistant',
-            'history.*.content' => 'required_with:history|string|max:1000',
+            'history.*.content' => 'required_with:history|string|max:4000',
             'difficulty' => 'sometimes|nullable|string|in:beginner,intermediate,advanced,Beginner,Intermediate,Advanced',
             'favorite_genres' => 'sometimes|nullable|array',
             'preferred_authors' => 'sometimes|nullable|array',

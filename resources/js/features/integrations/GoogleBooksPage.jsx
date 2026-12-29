@@ -56,8 +56,12 @@ export default function GoogleBooksPage({ onImportSuccess }) {
         try {
             setLoading(true);
             const res = await integrationsService.searchGoogleBooks(q, 12);
+            if (!res.success) {
+                showToast(res.error || 'Google Books search failed', 'error');
+                return;
+            }
             setResults(toSafeArray(res, 'items'));
-            setTotalItems(res.total_items || res.data?.total_items || 0);
+            setTotalItems(res.data?.total_items ?? res.total_items ?? 0);
         } catch (err) {
             showToast(err.message || 'Google Books search failed', 'error');
         } finally {
@@ -78,12 +82,17 @@ export default function GoogleBooksPage({ onImportSuccess }) {
 
         try {
             setImporting(true);
-            await integrationsService.importGoogleBook(
+            const res = await integrationsService.importGoogleBook(
                 selectedBook.google_book_id || selectedBook.id,
                 parseInt(importForm.copies_count, 10),
                 importForm.condition,
                 importForm.category_id ? parseInt(importForm.category_id, 10) : null
             );
+
+            if (!res.success) {
+                showToast(res.error || 'Failed to import book into catalog', 'error');
+                return;
+            }
 
             showToast(`"${selectedBook.title}" imported with ${importForm.copies_count} copies!`, 'success');
             setImportedIds((prev) => new Set(prev).add(selectedBook.google_book_id || selectedBook.id));
@@ -144,10 +153,17 @@ export default function GoogleBooksPage({ onImportSuccess }) {
                                 type="button"
                                 onClick={() => {
                                     setQuery(chip);
+                                    setLoading(true);
                                     integrationsService.searchGoogleBooks(chip, 12).then((res) => {
+                                        if (!res.success) {
+                                            showToast(res.error || 'Google Books search failed', 'error');
+                                            return;
+                                        }
                                         setResults(toSafeArray(res, 'items'));
-                                        setTotalItems(res.total_items || res.data?.total_items || 0);
-                                    }).catch(() => {});
+                                        setTotalItems(res.data?.total_items ?? res.total_items ?? 0);
+                                    }).catch(() => {
+                                        showToast('Google Books search failed', 'error');
+                                    }).finally(() => setLoading(false));
                                 }}
                                 className="px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 hover:bg-brand-50 hover:text-brand-600 transition-colors font-medium"
                             >

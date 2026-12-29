@@ -74,6 +74,10 @@ export default function MembersPage() {
             if (statusFilter) params.status = statusFilter;
 
             const res = await membersService.getMembers(params);
+            if (!res.success) {
+                showToast(res.error || 'Failed to fetch members list', 'error');
+                return;
+            }
             setMembers(toSafeArray(res));
             setPagination(extractPagination(res));
         } catch (err) {
@@ -98,7 +102,11 @@ export default function MembersPage() {
         setIsDetailsModalOpen(true);
         try {
             const res = await membersService.getMember(member.id);
-            setMemberDetails(res.user || res);
+            if (!res.success) {
+                showToast(res.error || 'Failed to load member profile details', 'error');
+                return;
+            }
+            setMemberDetails(res.data?.user || res.data || null);
         } catch (err) {
             showToast('Failed to load member profile details', 'error');
         }
@@ -122,7 +130,11 @@ export default function MembersPage() {
         e.preventDefault();
         try {
             setActionLoading(true);
-            await authService.register(addForm);
+            const res = await membersService.createMember(addForm);
+            if (!res.success) {
+                showToast(res.error || 'Failed to register new member', 'error');
+                return;
+            }
             showToast('Member account created successfully', 'success');
             setIsAddModalOpen(false);
             setAddForm({ name: '', email: '', password: '', role: 'member' });
@@ -151,7 +163,11 @@ export default function MembersPage() {
                 payload.password = editForm.password.trim();
             }
 
-            await membersService.updateMember(selectedMember.id, payload);
+            const res = await membersService.updateMember(selectedMember.id, payload);
+            if (!res.success) {
+                showToast(res.error || 'Failed to update member', 'error');
+                return;
+            }
             showToast('Member account updated successfully', 'success');
             setIsEditModalOpen(false);
             setSelectedMember(null);
@@ -168,7 +184,11 @@ export default function MembersPage() {
         if (!deleteCandidate) return;
         try {
             setActionLoading(true);
-            await membersService.deleteMember(deleteCandidate.id);
+            const res = await membersService.deleteMember(deleteCandidate.id);
+            if (!res.success) {
+                showToast(res.error || 'Cannot delete member', 'error');
+                return;
+            }
             showToast('Member account permanently deleted', 'success');
             setDeleteCandidate(null);
             fetchMembers(pagination.current_page);

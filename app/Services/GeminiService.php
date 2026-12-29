@@ -691,7 +691,7 @@ class GeminiService
             $queries[] = [
                 'query' => trim("{$coreTopic} {$levelHint}"),
                 'topic' => $coreTopic,
-                'label' => $prefText,
+                'label' => ucwords($coreTopic),
             ];
 
             return $queries;

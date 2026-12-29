@@ -154,12 +154,17 @@ export default function BorrowingPage({ isOverdueOnly = false, initialCopy = nul
 
         try {
             setActionLoading(true);
-            await loansService.borrow({
+            const res = await loansService.borrow({
                 book_copy_id: parseInt(issueForm.book_copy_id, 10),
                 user_id: parseInt(issueForm.user_id, 10),
                 borrowed_at: issueForm.borrowed_at,
                 due_at: issueForm.due_at,
             });
+
+            if (!res.success) {
+                showToast(res.error || 'Failed to issue loan', 'error');
+                return;
+            }
 
             showToast('Book successfully issued to member', 'success');
             setIsIssueModalOpen(false);
@@ -194,7 +199,11 @@ export default function BorrowingPage({ isOverdueOnly = false, initialCopy = nul
 
         try {
             setActionLoading(true);
-            await loansService.returnLoan(selectedLoan.id, returnForm.returned_at);
+            const res = await loansService.returnLoan(selectedLoan.id, returnForm.returned_at);
+            if (!res.success) {
+                showToast(res.error || 'Failed to process return', 'error');
+                return;
+            }
             showToast('Book returned to library inventory successfully', 'success');
             setIsReturnModalOpen(false);
             setSelectedLoan(null);

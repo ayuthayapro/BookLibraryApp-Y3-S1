@@ -139,7 +139,11 @@ export default function InventoryPage({ initialSearch = '', onClearInitialSearch
                 payload.barcode = addForm.barcode.trim();
             }
 
-            await copiesService.createCopy(payload);
+            const res = await copiesService.createCopy(payload);
+            if (!res.success) {
+                showToast(res.error || 'Failed to create book copy', 'error');
+                return;
+            }
             showToast('Physical copy added successfully', 'success');
             setIsAddModalOpen(false);
             setAddForm({ book_id: '', barcode: '', condition: 'good' });
@@ -161,12 +165,16 @@ export default function InventoryPage({ initialSearch = '', onClearInitialSearch
 
         try {
             setActionLoading(true);
-            await copiesService.bulkCreateCopies({
+            const res = await copiesService.bulkCreateCopies({
                 book_id: parseInt(bulkForm.book_id, 10),
                 count: parseInt(bulkForm.count, 10),
                 condition: bulkForm.condition,
                 prefix: bulkForm.prefix.trim() || undefined,
             });
+            if (!res.success) {
+                showToast(res.error || 'Failed to generate bulk copies', 'error');
+                return;
+            }
             showToast(`${bulkForm.count} copies generated successfully`, 'success');
             setIsBulkModalOpen(false);
             setBulkForm({ book_id: '', count: 5, condition: 'good', prefix: 'LIB' });
@@ -194,7 +202,11 @@ export default function InventoryPage({ initialSearch = '', onClearInitialSearch
 
         try {
             setActionLoading(true);
-            await copiesService.updateCopy(selectedCopy.id, editForm);
+            const res = await copiesService.updateCopy(selectedCopy.id, editForm);
+            if (!res.success) {
+                showToast(res.error || 'Failed to update copy', 'error');
+                return;
+            }
             showToast('Copy updated successfully', 'success');
             setIsEditModalOpen(false);
             setSelectedCopy(null);
@@ -210,8 +222,12 @@ export default function InventoryPage({ initialSearch = '', onClearInitialSearch
     const openBarcodeLabel = async (copy) => {
         setSelectedCopy(copy);
         try {
-            const labelData = await copiesService.getBarcodeLabel(copy.id);
-            setActiveBarcodeData(labelData);
+            const labelRes = await copiesService.getBarcodeLabel(copy.id);
+            if (!labelRes.success || !labelRes.data) {
+                showToast(labelRes.error || 'Failed to fetch barcode label', 'error');
+                return;
+            }
+            setActiveBarcodeData(labelRes.data);
             setIsBarcodeModalOpen(true);
         } catch (err) {
             showToast('Failed to fetch barcode label', 'error');
@@ -223,7 +239,11 @@ export default function InventoryPage({ initialSearch = '', onClearInitialSearch
         if (!deleteCandidate) return;
         try {
             setActionLoading(true);
-            await copiesService.deleteCopy(deleteCandidate.id);
+            const res = await copiesService.deleteCopy(deleteCandidate.id);
+            if (!res.success) {
+                showToast(res.error || 'Failed to delete copy', 'error');
+                return;
+            }
             showToast('Copy removed from inventory', 'success');
             setDeleteCandidate(null);
             fetchCopies(pagination.current_page);

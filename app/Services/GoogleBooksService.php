@@ -553,6 +553,11 @@ class GoogleBooksService
         $authors = $volumeInfo['authors'] ?? [];
         $authorsString = is_array($authors) ? implode(', ', $authors) : (string) $authors;
 
+        $thumbnail = $volumeInfo['imageLinks']['thumbnail'] ?? $volumeInfo['imageLinks']['smallThumbnail'] ?? null;
+        if (is_string($thumbnail) && str_starts_with($thumbnail, 'http://')) {
+            $thumbnail = 'https://'.substr($thumbnail, 7);
+        }
+
         return [
             'google_book_id' => (string) ($rawItem['id'] ?? ''),
             'title' => (string) ($volumeInfo['title'] ?? ''),
@@ -565,7 +570,7 @@ class GoogleBooksService
             'published_date' => $volumeInfo['publishedDate'] ?? null,
             'publisher' => $volumeInfo['publisher'] ?? null,
             'language' => $volumeInfo['language'] ?? 'en',
-            'thumbnail' => $volumeInfo['imageLinks']['thumbnail'] ?? $volumeInfo['imageLinks']['smallThumbnail'] ?? null,
+            'thumbnail' => $thumbnail,
             'rating' => isset($volumeInfo['averageRating']) && is_numeric($volumeInfo['averageRating'])
                 ? round((float) $volumeInfo['averageRating'], 1)
                 : null,
