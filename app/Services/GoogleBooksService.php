@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Book;
 use App\Models\BookCopy;
 use App\Models\Category;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
@@ -72,6 +73,75 @@ class GoogleBooksService
     }
 
     /**
+     * Search ONLY real external book APIs (Google Books or Open Library) with short caching.
+     * Never returns offline fixture volumes, ensuring AI recommendations reference real books.
+     *
+     * @return array{total_items: int, items: array<int, array<string, mixed>>}
+     */
+    public function searchRealBooks(string $query, int $maxResults = 8, int $startIndex = 0): array
+    {
+        $normalized = strtolower(trim($query));
+        if ($normalized === '') {
+            return ['total_items' => 0, 'items' => []];
+        }
+
+        $maxResults = min(max($maxResults, 1), 20);
+        $startIndex = max($startIndex, 0);
+        $cacheKey = 'real_books_search:'.md5("{$normalized}|{$maxResults}|{$startIndex}");
+
+        $cached = Cache::get($cacheKey);
+        if (is_array($cached) && isset($cached['items'])) {
+            return $cached;
+        }
+
+        $result = ['total_items' => 0, 'items' => []];
+
+        if (! empty($this->apiKey)) {
+            try {
+                $response = Http::withoutVerifying()
+                    ->timeout(6)
+                    ->get("{$this->baseUrl}/volumes", [
+                        'q' => $query,
+                        'maxResults' => $maxResults,
+                        'startIndex' => $startIndex,
+                        'key' => $this->apiKey,
+                    ]);
+
+                if ($response->successful()) {
+                    $data = $response->json();
+                    $rawItems = $data['items'] ?? [];
+                    $items = array_map(
+                        fn (array $rawItem): array => $this->formatVolume($rawItem),
+                        array_filter($rawItems, 'is_array')
+                    );
+
+                    if (! empty($items)) {
+                        $result = [
+                            'total_items' => (int) ($data['totalItems'] ?? count($items)),
+                            'items' => array_values($items),
+                        ];
+                    }
+                }
+            } catch (\Throwable) {
+                // Fall through to Open Library
+            }
+        }
+
+        if (empty($result['items'])) {
+            $ol = $this->searchOpenLibrary($query, $maxResults, $startIndex);
+            if (! empty($ol['items'])) {
+                $result = $ol;
+            }
+        }
+
+        if (! empty($result['items'])) {
+            Cache::put($cacheKey, $result, now()->addMinutes(15));
+        }
+
+        return $result;
+    }
+
+    /**
      * Retrieve a single volume by ID (Google Books or Open Library).
      *
      * @return array<string, mixed>|null
@@ -119,7 +189,7 @@ class GoogleBooksService
                     'q' => $query,
                     'limit' => min(max($maxResults, 1), 40),
                     'offset' => max($startIndex, 0),
-                    'fields' => 'key,title,subtitle,author_name,isbn,subject,number_of_pages_median,first_publish_year,publisher,cover_i,first_sentence',
+                    'fields' => 'key,title,subtitle,author_name,isbn,subject,number_of_pages_median,first_publish_year,publisher,cover_i,first_sentence,ratings_average,ratings_count',
                 ]);
 
             if ($response->successful()) {
@@ -160,7 +230,7 @@ class GoogleBooksService
                 ->get("{$this->openLibraryBaseUrl}/search.json", [
                     'q' => "key:/works/{$cleanId}",
                     'limit' => 1,
-                    'fields' => 'key,title,subtitle,author_name,isbn,subject,number_of_pages_median,first_publish_year,publisher,cover_i,first_sentence',
+                    'fields' => 'key,title,subtitle,author_name,isbn,subject,number_of_pages_median,first_publish_year,publisher,cover_i,first_sentence,ratings_average,ratings_count',
                 ]);
 
             if ($response->successful()) {
@@ -265,6 +335,12 @@ class GoogleBooksService
             'publisher' => $publisher,
             'language' => 'en',
             'thumbnail' => $thumbnail,
+            'rating' => isset($doc['ratings_average']) && is_numeric($doc['ratings_average'])
+                ? round((float) $doc['ratings_average'], 1)
+                : null,
+            'ratings_count' => isset($doc['ratings_count']) && is_numeric($doc['ratings_count'])
+                ? (int) $doc['ratings_count']
+                : null,
         ];
     }
 
@@ -490,6 +566,12 @@ class GoogleBooksService
             'publisher' => $volumeInfo['publisher'] ?? null,
             'language' => $volumeInfo['language'] ?? 'en',
             'thumbnail' => $volumeInfo['imageLinks']['thumbnail'] ?? $volumeInfo['imageLinks']['smallThumbnail'] ?? null,
+            'rating' => isset($volumeInfo['averageRating']) && is_numeric($volumeInfo['averageRating'])
+                ? round((float) $volumeInfo['averageRating'], 1)
+                : null,
+            'ratings_count' => isset($volumeInfo['ratingsCount']) && is_numeric($volumeInfo['ratingsCount'])
+                ? (int) $volumeInfo['ratingsCount']
+                : null,
         ];
     }
 }
