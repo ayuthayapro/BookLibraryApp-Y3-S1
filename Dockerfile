@@ -39,9 +39,10 @@ COPY docker/nginx/nginx.conf /etc/nginx/nginx.conf
 COPY docker/nginx/default.conf.template /etc/nginx/templates/default.conf.template
 COPY docker/supervisor/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
+COPY docker/keep-alive.sh /usr/local/bin/keep-alive.sh
 
-RUN sed -i 's/\r$//' /usr/local/bin/entrypoint.sh \
-    && chmod +x /usr/local/bin/entrypoint.sh \
+RUN sed -i 's/\r$//' /usr/local/bin/entrypoint.sh /usr/local/bin/keep-alive.sh \
+    && chmod +x /usr/local/bin/entrypoint.sh /usr/local/bin/keep-alive.sh \
     && mkdir -p /run/nginx /var/lib/nginx/tmp \
     && sed 's/__PORT__/80/g' /etc/nginx/templates/default.conf.template > /etc/nginx/http.d/default.conf \
     && chown -R www-data:www-data /var/lib/nginx /var/log/nginx /run/nginx \
